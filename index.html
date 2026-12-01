@@ -1174,6 +1174,9 @@
     modus(registrieren);
     simAnzeige(); simMeldungText('');
     if (aktuelleSeite === 'lektion') starteLektion();
+    if (aktuelleSeite === 'profil' && typeof profilRendern === 'function') profilRendern();
+    const settingsDialog=$('settings-fenster');
+    if (settingsDialog?.open && typeof settingsRender === 'function') settingsRender();
   }
 
   /* ======================= Links ======================= */
@@ -1264,6 +1267,43 @@
   function profilStatsLaden(){
     try { return JSON.parse(localStorage.getItem(profilStatKey()) || '{}') || {}; } catch(e) { return {}; }
   }
+  // Kontodaten liegen in Supabase user_metadata und werden auf jedem Gerät geladen.
+  // localStorage bleibt nur Cache bzw. Migration für ältere lokale Daten.
+  async function profilCloudLaden(){
+    if(!setupUserId) return null;
+    const {data,error}=await db.auth.getUser();
+    if(error) throw error;
+    const meta=data?.user?.user_metadata||{};
+    const cloud=meta.tradolearn_profile;
+    const cloudStats=meta.tradolearn_stats;
+    if(cloud && typeof cloud==='object'){
+      localStorage.setItem(setupKey(),JSON.stringify({...setupDefaults,...cloud,completed:true}));
+      if(cloud.language==='de'||cloud.language==='en') localStorage.setItem('tradolearn-lang',cloud.language);
+      if(cloud.theme==='dark'||cloud.theme==='light') localStorage.setItem('tradolearn-theme',cloud.theme);
+    } else {
+      // Migriere alte Profile nur, wenn auf dem Konto noch keines gespeichert ist.
+      let local=null; try{local=JSON.parse(localStorage.getItem(setupKey())||'null');}catch(e){}
+      if(local?.completed && local.username){ await profilCloudSpeichern(local); }
+    }
+    if(cloudStats && typeof cloudStats==='object'){
+      localStorage.setItem(profilStatKey(),JSON.stringify(cloudStats));
+    } else {
+      let localStats=profilStatsLaden();
+      if(Object.keys(localStats).length) await statsCloudSpeichern(localStats);
+    }
+    return cloud||null;
+  }
+  async function profilCloudSpeichern(profile){
+    if(!setupUserId) return;
+    const {data,error}=await db.auth.updateUser({data:{tradolearn_profile:profile}});
+    if(error) throw error;
+    return data?.user;
+  }
+  async function statsCloudSpeichern(stats){
+    if(!setupUserId) return;
+    const {error}=await db.auth.updateUser({data:{tradolearn_stats:stats}});
+    if(error) throw error;
+  }
   function profilRendern(){
     let saved={}; try{saved=JSON.parse(localStorage.getItem(setupKey())||'{}')||{};}catch(e){}
     const de=lang==='de', stats=profilStatsLaden(), userEmail=(window.__tradolearnSessionEmail||'');
@@ -1282,7 +1322,7 @@
     $('profil-fortschritt-titel').textContent=de?'Dein Lernfortschritt':'Your learning progress'; $('profil-fortschritt-text').textContent=de?'Schließe Quizfragen und Lektionen ab, um hier deinen Fortschritt zu sehen.':'Complete quiz questions and lessons to track your progress here.';
     const pct=Math.min(100,Math.round((Number(stats.lessonsCompleted)||0)/5*100)); $('profil-progress-bar').style.width=pct+'%'; $('profil-progress-label').textContent=de?`${pct} % des ersten Lernziels`:`${pct}% of your first learning goal`;
     $('profil-info-titel').textContent=de?'Über dich':'About you'; $('profil-info-erfahrung').textContent=de?'Trading-Erfahrung':'Trading experience'; $('profil-info-level').textContent=levels[saved.level]||levels.anfaenger; $('profil-info-avatar').textContent=de?'Avatar':'Avatar'; $('profil-info-avatar-name').textContent=avatarNames[Math.max(0,Math.min(5,(parseInt(String(saved.avatar||'avatar1').replace('avatar',''),10)||1)-1))]; $('profil-info-bio-label').textContent=de?'Über mich':'About me'; $('profil-info-bio').textContent=String(saved.bio||'').trim()||(de?'Noch nichts eingetragen':'Nothing added yet'); $('profil-info-market-label').textContent=de?'Interessiert an':'Interested in'; const markets={all:de?'Alle Märkte':'All markets',stocks:de?'Aktien':'Stocks',crypto:de?'Kryptowährungen':'Cryptocurrency',forex:de?'Forex':'Forex',indices:de?'Indizes':'Indices',commodities:de?'Rohstoffe':'Commodities'}; $('profil-info-market').textContent=markets[saved.favoriteMarket||'all']||markets.all; $('profil-info-email').textContent=de?'E-Mail':'Email'; $('profil-email').textContent=userEmail||'—';
-    $('profil-hinweis').textContent=de?'Deine Profil-Auswahl wird mit deinen Einstellungen gespeichert. Lernstatistiken werden in diesem Browser pro Konto geführt.':'Your profile choices are saved with your settings. Learning stats are stored per account in this browser.';
+    $('profil-hinweis').textContent=de?'Dein Profil und dein Lernfortschritt werden mit deinem Konto synchronisiert.':'Your profile and learning progress sync with your account across devices.';
     $('profil-zur-lektion').textContent=de?'Weiterlernen':'Continue learning'; $('profil-bearbeiten').textContent=de?'Profil bearbeiten':'Edit profile';
   }
   $('profil-bearbeiten').addEventListener('click',()=>settingsOpen());
@@ -1417,14 +1457,23 @@
     settingsDraft.language=lang; settingsDraft.theme=document.body.dataset.theme||settingsDraft.theme||'dark';
     settingsRender(); if(!$('settings-fenster').open)$('settings-fenster').showModal();
   }
-  function settingsSave(){
+  async function settingsSave(){
     const de=lang==='de';
     const username=$('pref-username').value.trim();
     if(username.length<3||username.length>20||!/^[\p{L}\p{N}_]+$/u.test(username)){
       $('settings-status').textContent=de?'Bitte einen Benutzernamen mit 3–20 Buchstaben, Zahlen oder Unterstrichen eingeben.':'Enter a username with 3–20 letters, numbers or underscores.'; $('pref-username').focus(); return;
     }
     settingsDraft.language=$('pref-language').value; settingsDraft.theme=$('pref-theme').value; settingsDraft.level=$('pref-level').value; settingsDraft.username=username; settingsDraft.bio=($('pref-bio')?.value||'').trim().slice(0,160); settingsDraft.favoriteMarket=$('pref-market')?.value||'all';
-    try { const old=JSON.parse(localStorage.getItem(setupKey())||'{}'); localStorage.setItem(setupKey(),JSON.stringify({...old,...settingsDraft,completed:true,updatedAt:new Date().toISOString()})); localStorage.setItem('tradolearn-lang',settingsDraft.language); localStorage.setItem('tradolearn-theme',settingsDraft.theme); } catch(e) {}
+    const oldProfile=(()=>{try{return JSON.parse(localStorage.getItem(setupKey())||'{}')}catch(e){return {}}})();
+    const nextProfile={...oldProfile,...settingsDraft,completed:true,updatedAt:new Date().toISOString()};
+    try {
+      localStorage.setItem(setupKey(),JSON.stringify(nextProfile));
+      localStorage.setItem('tradolearn-lang',settingsDraft.language); localStorage.setItem('tradolearn-theme',settingsDraft.theme);
+      if(setupUserId) await profilCloudSpeichern(nextProfile);
+    } catch(e) {
+      $('settings-status').textContent=de?'Speichern in deinem Konto fehlgeschlagen. Prüfe deine Internetverbindung und versuche es erneut.':'Could not save to your account. Check your connection and try again.';
+      return;
+    }
     setLang(settingsDraft.language,true); applyTheme(settingsDraft.theme); renderNavAvatar(); if(location.hash==='#profil')profilRendern(); $('settings-fenster').close();
   }
   $('settings-speichern').addEventListener('click',settingsSave);
@@ -1492,7 +1541,7 @@
     const maker=$('setup-inhalt').querySelector('[data-avatar-maker="setup"]');
     if(maker) bindAvatarMaker(maker,'setup',setupValues,de);
   }
-  function setupSave(){
+  async function setupSave(){
     const username=(setupValues.username||'').trim();
     if(!setupResetMode && (username.length<3 || username.length>20 || !/^[\p{L}\p{N}_]+$/u.test(username))){
       setupStep=4; setupRender();
@@ -1502,8 +1551,16 @@
     if(!setupResetMode) setupValues.username=username;
     let prior={}; try{prior=JSON.parse(localStorage.getItem(setupKey())||'{}');}catch(e){}
     const finalValues=setupResetMode?{...prior,...setupValues,username:prior.username||'',avatar:prior.avatar||'avatar1',avatarShape:prior.avatarShape||'round',avatarColor:prior.avatarColor||'dark'}:setupValues;
-    try{localStorage.setItem(setupKey(),JSON.stringify({...finalValues,completed:true,updatedAt:new Date().toISOString()}));}catch(e){}
-    try{localStorage.setItem('tradolearn-lang',setupValues.language);localStorage.setItem('tradolearn-theme',setupValues.theme);}catch(e){}
+    const savedProfile={...finalValues,completed:true,updatedAt:new Date().toISOString()};
+    try{
+      localStorage.setItem(setupKey(),JSON.stringify(savedProfile));
+      localStorage.setItem('tradolearn-lang',setupValues.language);localStorage.setItem('tradolearn-theme',setupValues.theme);
+      if(setupUserId) await profilCloudSpeichern(savedProfile);
+    }catch(e){
+      const status=$('setup-beschreibung');
+      if(status) status.textContent=setupText('Deine Einstellungen konnten nicht im Konto gespeichert werden. Prüfe deine Internetverbindung und versuche es erneut.','Your settings could not be saved to your account. Check your connection and try again.');
+      return;
+    }
     setLang(setupValues.language, true); applyTheme(setupValues.theme); renderNavAvatar();
     $('setup-fenster').close(); setupResetMode=false;
     if(!setupEditing) location.hash='#home';
@@ -1537,14 +1594,26 @@
   $('setup-fenster').addEventListener('click',e=>{ if(e.target===$('setup-fenster')&&!setupEditing)e.preventDefault(); });
   $('nav-einstellungen').addEventListener('click',settingsOpen);
 
-  db.auth.getSession().then(({ data }) => { aktualisiere(data.session); bereit = true; route(); if(data.session){setupUserId=data.session.user.id;try{const saved=JSON.parse(localStorage.getItem(setupKey())||'null');if(saved&&saved.completed&&saved.username&&saved.avatar&&saved.theme&&saved.level){if(saved.language==='de'||saved.language==='en')setLang(saved.language,true);applyTheme(saved.theme||'dark');try{localStorage.setItem('tradolearn-theme',saved.theme||'dark');}catch(e){}}else{setupValues={...setupDefaults};setupOpen(false);}}catch(e){setupOpen(false);}} });
+  db.auth.getSession().then(async ({ data }) => {
+    if(data.session) setupUserId=data.session.user.id;
+    aktualisiere(data.session); bereit = true; route();
+    if(data.session){
+      try{await profilCloudLaden();}catch(e){console.warn('TradoLearn profile sync:',e);}
+      try{const saved=JSON.parse(localStorage.getItem(setupKey())||'null');if(saved&&saved.completed&&saved.username&&saved.avatar&&saved.theme&&saved.level){if(saved.language==='de'||saved.language==='en')setLang(saved.language,true);applyTheme(saved.theme||'dark');}else{setupValues={...setupDefaults};setupOpen(false);}}catch(e){setupOpen(false);}
+      renderNavAvatar(); if(location.hash==='#profil')profilRendern();
+    }
+  });
   db.auth.onAuthStateChange((_ereignis, session) => {
     const war = eingeloggt;
     aktualisiere(session);
     if (session && !war && bereit) {
       $('anmelde-fenster').close(); setupUserId=session.user.id;
-      let done=false;try{const saved=JSON.parse(localStorage.getItem(setupKey())||'null');done=!!(saved?.completed&&saved.username&&saved.avatar&&saved.theme&&saved.level);}catch(e){}
-      if(!done) setupOpen(false); else { try { const saved=JSON.parse(localStorage.getItem(setupKey())||'null'); if(saved?.language) setLang(saved.language,true); applyTheme(saved?.theme||'dark');try{localStorage.setItem('tradolearn-theme',saved?.theme||'dark');}catch(e){} } catch(e){} location.hash='#home'; }
+      (async()=>{
+        try{await profilCloudLaden();}catch(e){console.warn('TradoLearn profile sync:',e);}
+        let done=false;try{const saved=JSON.parse(localStorage.getItem(setupKey())||'null');done=!!(saved?.completed&&saved.username&&saved.avatar&&saved.theme&&saved.level);}catch(e){}
+        if(!done) setupOpen(false); else { try { const saved=JSON.parse(localStorage.getItem(setupKey())||'null'); if(saved?.language) setLang(saved.language,true); applyTheme(saved?.theme||'dark'); } catch(e){} location.hash='#home'; }
+        renderNavAvatar(); if(location.hash==='#profil')profilRendern();
+      })();
     }
     if(!session){setupUserId=null;}
   });
@@ -1827,7 +1896,7 @@
     k.appendChild(el('p', null, t('lek_verdient')));
     k.appendChild(el('div', 'punkte', t('lek_punkte', { p: punkte })));
     k.appendChild(el('p', null, t('lek_von', { m: anzahl * PUNKTE })));
-    try { const stats=profilStatsLaden(); stats.points=(Number(stats.points)||0)+punkte; stats.lessonsCompleted=(Number(stats.lessonsCompleted)||0)+1; stats.createdAt=stats.createdAt||new Date().toISOString(); stats.lastCompletedAt=new Date().toISOString(); localStorage.setItem(profilStatKey(),JSON.stringify(stats)); } catch(e) {}
+    try { const stats=profilStatsLaden(); stats.points=(Number(stats.points)||0)+punkte; stats.lessonsCompleted=(Number(stats.lessonsCompleted)||0)+1; stats.createdAt=stats.createdAt||new Date().toISOString(); stats.lastCompletedAt=new Date().toISOString(); localStorage.setItem(profilStatKey(),JSON.stringify(stats)); if(setupUserId) statsCloudSpeichern(stats).catch(e=>console.warn('TradoLearn stats sync:',e)); } catch(e) {}
     const nochmal = el('button', 'knopf', t('lek_nochmal'));
     nochmal.type = 'button';
     nochmal.addEventListener('click', starteLektion);
