@@ -262,28 +262,6 @@
   .lektion-box .knopf { margin-top: 1.2rem; }
   .punkte { font-size: 2.6rem; font-weight: 800; color: var(--gruen); margin: .3rem 0; }
 
-
-  /* ---------- Coming soon Lernbereich ---------- */
-  .coming-soon-page{position:relative;isolation:isolate;overflow:hidden;min-height: min(760px, calc(100vh - 150px));display:flex;align-items:center;justify-content:center;padding:clamp(2rem,6vw,5rem) clamp(1rem,4vw,3rem);margin:1rem 0 2rem;border:1px solid var(--linie);border-radius:1.6rem;background:radial-gradient(ellipse at 50% 30%,rgba(54,184,111,.13),transparent 48%),linear-gradient(145deg,rgba(19,24,21,.98),rgba(9,12,10,.98));}
-  .coming-content{position:relative;z-index:2;max-width:760px;text-align:center;margin:auto}
-  .coming-badge{display:inline-flex;align-items:center;gap:.65rem;border:1px solid rgba(77,190,124,.35);border-radius:999px;padding:.55rem .9rem;color:#82dda6;font-size:.72rem;letter-spacing:.16em;font-weight:800;background:rgba(42,151,87,.09)}
-  .coming-dot{width:7px;height:7px;border-radius:50%;background:#55d889;box-shadow:0 0 15px #55d889;animation:comingPulse 1.8s infinite}
-  .coming-symbol{width:94px;height:94px;margin:2rem auto 1.3rem;display:grid;place-items:center;border:1px solid rgba(93,211,142,.3);border-radius:28px;background:linear-gradient(145deg,rgba(50,181,106,.18),rgba(20,35,27,.3));color:#58d98b;box-shadow:0 0 55px rgba(48,190,109,.12)}
-  .coming-symbol svg{width:76px;height:76px}
-  .coming-eyebrow{font-size:.72rem!important;letter-spacing:.22em;color:#74cb94!important;font-weight:800;margin:0 0 1rem!important}
-  .coming-content h1{font-size:clamp(2.6rem,7vw,5.6rem);line-height:.98;letter-spacing:-.055em;margin:0 0 1.35rem}
-  .coming-content h1 em{font-style:normal;color:#58d98b}
-  .coming-description{max-width:590px;margin:0 auto!important;font-size:clamp(1rem,2vw,1.18rem)!important;line-height:1.8;color:var(--leise)!important}
-  .coming-features{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;margin:2rem 0 1.8rem}
-  .coming-features>span{display:flex;align-items:center;gap:.65rem;padding:.75rem .9rem;border:1px solid var(--linie);border-radius:.8rem;background:rgba(255,255,255,.025);color:var(--text);font-size:.85rem}
-  .coming-features b{font-size:.7rem;color:#61d992;letter-spacing:.08em}
-  .coming-back{margin-top:.2rem!important}
-  .coming-orbit{position:absolute;z-index:0;border:1px solid rgba(76,190,121,.1);border-radius:50%;aspect-ratio:1;pointer-events:none}
-  .coming-orbit-one{width:min(70vw,650px);top:-28%;left:-22%}.coming-orbit-two{width:min(60vw,540px);right:-18%;bottom:-32%;border-color:rgba(76,190,121,.07)}
-  .coming-footer{position:absolute;left:1.5rem;right:1.5rem;bottom:1.2rem;display:flex;justify-content:space-between;color:var(--leise);font-size:.62rem;letter-spacing:.15em;opacity:.65}
-  @keyframes comingPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
-  @media(max-width:600px){.coming-soon-page{min-height:650px;border-radius:1rem}.coming-features{flex-direction:column;max-width:280px;margin:1.5rem auto}.coming-features>span{justify-content:flex-start}.coming-footer{font-size:.52rem;left:1rem;right:1rem}}
-
   /* ---------- Fußzeile ---------- */
   footer { position: relative; z-index: 1; border-top: 1px solid var(--linie); margin-top: 3rem; background: rgba(11,12,11,.8); }
   footer .huelle { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-top: 1.6rem; padding-bottom: 1.6rem; }
@@ -460,6 +438,338 @@
   body[data-theme="light"] .profil-hero { background:linear-gradient(120deg,#fff,#f3f8f4); }
   @media(max-width:640px) { .profil-stats { grid-template-columns:1fr; gap:.65rem; } .profil-stat { display:grid; grid-template-columns:2.2rem 1fr; align-items:center; column-gap:.75rem; } .profil-stat-icon { grid-row:span 3; } .profil-stat strong { font-size:1.5rem; } .profil-karten { grid-template-columns:1fr; } .profil-hero { padding:1rem; } }
 
+
+  /* ============================================================
+     TRADOLEARN DESIGN SYSTEM · v1
+     Zentrale Tokens und konsistente Komponenten für alle Bereiche
+     ============================================================ */
+  :root {
+    color-scheme: dark;
+    --bg: #101713;
+    --flaeche: #18221c;
+    --flaeche-2: #1d2a23;
+    --flaeche-3: #24332b;
+    --linie: #2b3a31;
+    --linie-stark: #3a4b40;
+    --gruen: #50d9a0;
+    --gruen-dunkel: #287c5b;
+    --gruen-soft: rgba(80, 217, 160, .10);
+    --rot: #e36b70;
+    --text: #e9f3ed;
+    --leise: #9aada1;
+    --text-muted: #9aada1;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,.12);
+    --shadow-md: 0 12px 32px rgba(0,0,0,.18);
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --content-width: 74rem;
+    --section-space: clamp(2.8rem, 6vw, 5rem);
+    --transition-fast: 180ms ease;
+    --transition-normal: 220ms ease;
+  }
+  html { scroll-padding-top: 5.5rem; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.65;
+    letter-spacing: -.006em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { color: #07140e; background: var(--gruen); }
+  .huelle { max-width: var(--content-width); padding-inline: clamp(1rem, 3vw, 1.75rem); }
+
+  /* Raster: ausschließlich feine Linien atmen, Flächen bleiben transparent. */
+  .raster { z-index: 0; opacity: 1; }
+  .raster::before {
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(80,217,160,.042) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(80,217,160,.042) 1px, transparent 1px);
+    background-size: 58px 58px, 58px 58px;
+    opacity: .48;
+    animation: raster-lines-breathe 12s ease-in-out infinite alternate;
+    will-change: opacity;
+  }
+  @keyframes raster-lines-breathe { 0%,100% { opacity: .28; } 50% { opacity: .72; } }
+
+  /* Navigation */
+  .nav {
+    background: rgba(16,23,19,.94);
+    border-bottom: 1px solid var(--linie);
+    box-shadow: 0 5px 22px rgba(0,0,0,.08);
+  }
+  .nav .huelle { min-height: 4.65rem; gap: clamp(.8rem, 2vw, 1.6rem); }
+  .marke { gap: .7rem; font-size: 1.12rem; font-weight: 750; letter-spacing: -.035em; }
+  .marke img { width: 2.45rem; height: 2.45rem; object-fit: contain; }
+  .links { gap: clamp(.8rem, 2vw, 1.55rem); }
+  .links a { font-size: .92rem; font-weight: 560; transition: color var(--transition-fast), border-color var(--transition-fast); }
+  .links a[aria-current="page"] { border-bottom-color: var(--gruen); }
+  .aktionen { gap: .6rem; }
+  .theme-toggle { width: 2.65rem; height: 2.65rem; border-radius: var(--radius-md); background: var(--flaeche); border-color: var(--linie); transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast); }
+  .theme-toggle:hover { transform: none; color: var(--gruen); border-color: var(--gruen-dunkel); }
+  #nav-profil { border-color: var(--linie-stark); }
+
+  /* Gemeinsame Interaktionsregeln */
+  .knopf {
+    min-height: 2.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .68rem 1.1rem;
+    color: #071810;
+    background: var(--gruen);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: .94rem;
+    font-weight: 720;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+  .knopf:hover { background: #68e3b0; box-shadow: 0 0 0 3px rgba(80,217,160,.08); }
+  .knopf:active { transform: none; }
+  .knopf.gross { min-height: 3.1rem; padding: .82rem 1.35rem; font-size: 1rem; }
+  .knopf.rand { background: transparent; color: var(--text); border-color: var(--linie-stark); }
+  .knopf.rand:hover { background: var(--flaeche-2); border-color: var(--gruen-dunkel); box-shadow: none; }
+  .knopf.rot-rand { border-color: rgba(227,107,112,.55); color: var(--rot); }
+  .knopf.rot-rand:hover { background: rgba(227,107,112,.08); }
+  .text-knopf { border-radius: var(--radius-sm); transition: color var(--transition-fast), background var(--transition-fast); }
+  .text-knopf:hover { color: var(--gruen); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--gruen);
+    outline-offset: 3px;
+  }
+  button:disabled, input:disabled, select:disabled { cursor: not-allowed; opacity: .55; }
+
+  body, .nav, footer, .paket, .sim, .profil-stat, .profil-karte, dialog { transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease; }
+
+  /* Typografie und vertikaler Seitenrhythmus */
+  h1, h2, h3, h4 { color: var(--text); text-wrap: balance; }
+  h1 { font-size: clamp(2.45rem, 6vw, 4.5rem); line-height: 1.04; letter-spacing: -.055em; font-weight: 760; }
+  h1 span { color: var(--gruen); }
+  .lead { max-width: 36rem; font-size: clamp(1.02rem, 1.6vw, 1.16rem); line-height: 1.8; color: var(--leise); }
+  .sektion { padding-block: var(--section-space); }
+  .sektion h2 { font-size: clamp(1.7rem, 3.6vw, 2.45rem); line-height: 1.15; letter-spacing: -.04em; font-weight: 730; }
+  .untertitel { max-width: 42rem; color: var(--leise); line-height: 1.75; margin-bottom: 1.7rem; }
+  .etikett { border-radius: 999px; padding: .24rem .65rem; border-color: var(--linie-stark); font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; }
+
+  /* Startseite und Kurslinien */
+  .hero { min-height: min(660px, calc(100vh - 5rem)); padding: clamp(3.2rem, 7vw, 6.4rem) 0 clamp(2.8rem, 5vw, 4.5rem); gap: clamp(2rem, 5vw, 4.5rem); }
+  .hero h1 { max-width: 11ch; }
+  .hero-knoepfe { gap: .7rem; }
+  .hero-visual {
+    min-height: 310px;
+    height: clamp(310px, 37vw, 430px);
+    border: 1px solid var(--linie);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(145deg, rgba(29,42,35,.95), rgba(16,23,19,.96));
+    box-shadow: var(--shadow-md);
+  }
+  .hero-visual::before {
+    background-image: linear-gradient(rgba(80,217,160,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(80,217,160,.055) 1px, transparent 1px);
+    background-size: 34px 34px;
+    opacity: .8;
+  }
+  .hero-chart path { stroke: var(--gruen); }
+  .hero-chart .chart-flow { opacity: .35; }
+  .hero-candle.up { --c: #50d9a0; }
+  .hero-candle.down { --c: #e36b70; }
+  .hero-candle b { box-shadow: none; }
+  .hero-visual::after { background: linear-gradient(90deg, transparent, rgba(80,217,160,.22), transparent); }
+  .hero-mini-card {
+    padding: .7rem .8rem;
+    border-radius: var(--radius-md);
+    border-color: var(--linie-stark);
+    background: rgba(24,34,28,.94);
+    box-shadow: 0 8px 22px rgba(0,0,0,.14);
+  }
+  .hero-mini-icon { border-radius: var(--radius-sm); background: var(--gruen-soft); color: var(--gruen); }
+
+  /* Angebots- und Inhaltskarten */
+  .angebot { gap: .85rem; }
+  .paket, .profil-stat, .profil-karte, .profil-hero, .box, .sim {
+    border-radius: var(--radius-lg);
+    border-color: var(--linie);
+    box-shadow: var(--shadow-sm);
+  }
+  .paket { padding: clamp(1.2rem, 2.5vw, 1.65rem); background: var(--flaeche); transition: border-color var(--transition-fast), background var(--transition-fast); }
+  .paket:hover { border-color: var(--linie-stark); }
+  .paket.premium { border-color: #31483b; background: linear-gradient(145deg, var(--flaeche), #17251d); }
+  .premium-status { border-radius: 999px; border-color: var(--linie-stark); color: var(--leise); background: rgba(16,23,19,.6); }
+  .premium .etikett { color: var(--gruen); border-color: var(--gruen-dunkel); }
+  .paket ul { gap: .85rem; }
+  .paket li { line-height: 1.55; }
+  .paket li::before { background-color: var(--gruen); }
+
+  /* Paper-Trading: fachlich und ruhig statt dekorativ */
+  .sim-sektion { padding-top: 1rem; }
+  .sim { padding: clamp(1rem, 3vw, 1.65rem); background: var(--flaeche); box-shadow: var(--shadow-md); }
+  .sim-toolbar { gap: .65rem; }
+  .sim-live-dot { box-shadow: 0 0 0 4px rgba(80,217,160,.08); }
+  .sim-toolbar-title { letter-spacing: .07em; text-transform: uppercase; font-size: .73rem; }
+  .sim-toolbar-tag { border-radius: 999px; border-color: var(--linie-stark); padding: .25rem .55rem; }
+  canvas, #chart { border-radius: var(--radius-md); border-color: var(--linie); }
+  .sprechblase { border-radius: var(--radius-md); border-color: var(--linie); background: var(--bg); }
+  .chip { border-radius: var(--radius-md); border-color: var(--linie); background: var(--bg); }
+  select, input, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--linie-stark); border-radius: var(--radius-md); }
+  select { padding: .65rem .75rem; }
+  select:hover, input:hover, textarea:hover { border-color: #52675a; }
+  select:focus, input:focus, textarea:focus { border-color: var(--gruen); outline: 2px solid rgba(80,217,160,.14); outline-offset: 0; }
+
+  /* Über-uns und Social Links */
+  .about-seite { max-width: 56rem; }
+  .about-seite .about-kicker { color: var(--gruen); letter-spacing: .13em; }
+  .about-seite .about-lead { font-size: clamp(1.08rem, 2vw, 1.25rem); line-height: 1.8; }
+  .about-abschnitt, .about-signoff { border-color: var(--linie); }
+  .about-abschnitt p, .about-signoff p, .about-signoff span { color: var(--leise); }
+  .weiterlernen { padding: 1.5rem 0 2.4rem; margin-top: .5rem; }
+  .sozial { gap: .7rem; }
+  .sozial a { width: 3.25rem; height: 3.25rem; border-radius: var(--radius-md); border-color: var(--linie); background: var(--flaeche); color: var(--text); transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast); }
+  .sozial a:hover:not([aria-disabled="true"]) { color: var(--gruen); border-color: var(--gruen-dunkel); background: var(--flaeche-2); }
+
+  /* Profil und Kennzahlen */
+  .profil-seite { padding-top: clamp(2rem, 4vw, 3.5rem); }
+  .profil-hero { padding: clamp(1rem, 3vw, 1.65rem); background: linear-gradient(130deg, var(--flaeche), var(--flaeche-2)); }
+  .profil-avatar { border-color: var(--linie-stark); border-radius: var(--radius-lg); }
+  .profil-stat, .profil-karte { background: var(--flaeche); padding: clamp(1rem, 2.4vw, 1.4rem); }
+  .profil-stat-icon { border-radius: var(--radius-md); background: var(--gruen-soft); color: var(--gruen); }
+  .profil-stat strong { letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .profil-progress { background: var(--flaeche-3); }
+  .profil-progress span { background: var(--gruen); }
+  .profil-details div { border-color: var(--linie); }
+
+  /* Dialoge, Setup und Einstellungen */
+  dialog {
+    color: var(--text);
+    background: var(--flaeche);
+    border: 1px solid var(--linie-stark);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 28px 90px rgba(0,0,0,.36);
+  }
+  dialog::backdrop { background: rgba(3,8,5,.68); }
+  dialog h1, dialog h2, dialog h3 { letter-spacing: -.035em; }
+  .setup-option, .settings-zeile { border-color: var(--linie); border-radius: var(--radius-md); background: var(--flaeche-2); }
+  .setup-option { transition: background var(--transition-fast), border-color var(--transition-fast); }
+  .setup-option:has(input:checked) { border-color: var(--gruen-dunkel); background: var(--gruen-soft); }
+  .settings-zeile { padding: 1rem; }
+  .settings-zeile select, .settings-zeile input, .setup-textfeld input { background: var(--bg); border-color: var(--linie-stark); border-radius: var(--radius-md); }
+  .settings-gefahr { border-color: var(--linie); }
+  .settings-avatar button { border-color: var(--linie); border-radius: var(--radius-md); }
+  .avatar-maker-portrait { border-radius: var(--radius-lg); border-color: var(--linie); background: var(--flaeche-2); }
+  .avatar-maker-arrow, .avatar-maker-dice, .avatar-shape-choice { border-color: var(--linie-stark); border-radius: var(--radius-md); background: var(--flaeche-2); transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast); }
+  .avatar-maker-arrow:hover, .avatar-maker-dice:hover { color: var(--gruen); border-color: var(--gruen-dunkel); background: var(--gruen-soft); }
+  .avatar-shape-choice[aria-pressed="true"] { border-color: var(--gruen-dunkel); background: var(--gruen-soft); }
+  .avatar-swatch[aria-pressed="true"] { outline-color: var(--gruen); }
+
+  /* Lernseiten und Quiz-Komponenten */
+  .seite { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .seite h1, .lektion-box h1 { letter-spacing: -.045em; }
+  .box { border-left: 2px solid var(--gruen); background: var(--flaeche); }
+  .option { border-radius: var(--radius-md); transition: border-color var(--transition-fast), background var(--transition-fast); }
+
+  /* Footer / Transparenz */
+  footer { margin-top: auto; border-top: 1px solid var(--linie); background: rgba(16,23,19,.92); }
+  footer .huelle { padding-block: 1.25rem; }
+  .fuss-rechts { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--leise); font-size: .85rem; }
+  .sprache button { color: var(--leise); background: transparent; border: 0; border-radius: var(--radius-sm); padding: .25rem .4rem; cursor: pointer; }
+  .sprache button[aria-pressed="true"] { color: var(--text); }
+  .haftung { border-color: var(--linie); color: var(--leise); font-size: .78rem; letter-spacing: .03em; text-transform: lowercase; }
+
+  /* Einmalige, kurze Scroll-Reveals; keine Filter oder Scroll-Handler-Animationen. */
+  .scroll-reveal { transform: translateY(10px); transition: opacity 480ms ease-out, transform 480ms cubic-bezier(.2,.7,.25,1); }
+  .scroll-reveal[data-reveal-delay="1"] { transition-delay: 35ms; }
+  .scroll-reveal[data-reveal-delay="2"] { transition-delay: 70ms; }
+  .scroll-reveal[data-reveal-delay="3"] { transition-delay: 105ms; }
+
+  /* Helles Theme: warm, ruhig und mit denselben Markenregeln. */
+  body[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f5f7f4;
+    --flaeche: #ffffff;
+    --flaeche-2: #edf2ed;
+    --flaeche-3: #e2ebe3;
+    --linie: #dce5dc;
+    --linie-stark: #c4d2c6;
+    --gruen: #287e58;
+    --gruen-dunkel: #236a4b;
+    --gruen-soft: rgba(40,126,88,.08);
+    --rot: #b94a51;
+    --text: #1b2b21;
+    --leise: #637368;
+    --text-muted: #637368;
+    --shadow-sm: 0 3px 12px rgba(30,58,37,.035);
+    --shadow-md: 0 12px 34px rgba(30,58,37,.07);
+  }
+  body[data-theme="light"] .nav { background: rgba(248,250,247,.96); box-shadow: 0 5px 22px rgba(30,58,37,.04); }
+  body[data-theme="light"] .raster::before { background-image: linear-gradient(rgba(40,126,88,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(40,126,88,.045) 1px, transparent 1px); }
+  body[data-theme="light"] .hero-visual { background: linear-gradient(145deg, #f0f5f0, #e8f0e9); }
+  body[data-theme="light"] .hero-mini-card { background: rgba(255,255,255,.94); }
+  body[data-theme="light"] .hero-candle.up { --c: #278b5e; }
+  body[data-theme="light"] .hero-candle.down { --c: #c44e55; }
+  body[data-theme="light"] .knopf { color: #fff; background: #287e58; }
+  body[data-theme="light"] .knopf:hover { background: #236a4b; }
+  body[data-theme="light"] .knopf.rand { color: var(--text); background: transparent; border-color: var(--linie-stark); }
+  body[data-theme="light"] .knopf.rand:hover { background: var(--flaeche-2); }
+  body[data-theme="light"] .paket.premium { background: linear-gradient(145deg, #fff, #f0f6f0); border-color: #cbdccc; }
+  body[data-theme="light"] .premium-status { color: #526456; border-color: #cbdccc; background: #f3f8f3; }
+  body[data-theme="light"] .premium .premium-merkmal { color: #526456; }
+  body[data-theme="light"] .sim { background: #fff; }
+  body[data-theme="light"] canvas, body[data-theme="light"] #chart { background: #f7faf7; border-color: var(--linie); }
+  body[data-theme="light"] .sprechblase, body[data-theme="light"] .chip { background: #f7faf7; }
+  body[data-theme="light"] .sim-meldung { background: #f2f6f2; }
+  body[data-theme="light"] .sozial a { background: #fff; color: var(--text); }
+  body[data-theme="light"] footer { background: rgba(255,255,255,.94); }
+  body[data-theme="light"] dialog { background: #fff; box-shadow: 0 28px 90px rgba(20,40,25,.18); }
+  body[data-theme="light"] dialog::backdrop { background: rgba(20,30,22,.38); }
+  body[data-theme="light"] .setup-option, body[data-theme="light"] .settings-zeile { background: #f8faf8; }
+  body[data-theme="light"] .setup-option:has(input:checked) { background: #edf7ef; }
+  body[data-theme="light"] .profil-hero { background: linear-gradient(120deg, #fff, #f0f6f0); }
+  body[data-theme="light"] .avatar-maker-portrait { background: #f2f6f2; }
+
+  /* Responsive rules */
+  @media (max-width: 920px) {
+    .hero { min-height: 0; }
+    .hero h1 { max-width: 14ch; }
+  }
+  @media (max-width: 760px) {
+    .nav .huelle { padding-block: .6rem; }
+    .links { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: .1rem 0 .25rem; }
+    .links::-webkit-scrollbar { display: none; }
+    .hero { padding-top: 2.7rem; }
+    .hero-visual { height: clamp(280px, 72vw, 370px); }
+    .sektion { padding-block: 2.8rem; }
+  }
+  @media (max-width: 560px) {
+    .huelle { padding-inline: 1rem; }
+    .marke { font-size: 1.05rem; }
+    .marke img { width: 2.2rem; height: 2.2rem; }
+    .aktionen { gap: .4rem; }
+    .theme-toggle { width: 2.4rem; height: 2.4rem; }
+    .hero { gap: 1.8rem; padding-top: 2.2rem; }
+    .hero h1 { font-size: clamp(2.35rem, 12vw, 3.4rem); }
+    .hero-knoepfe { display: grid; grid-template-columns: 1fr; align-items: stretch; }
+    .hero-knoepfe .knopf { width: 100%; }
+    .hero-visual { min-height: 255px; height: 72vw; max-height: 330px; }
+    .hero-mini-card { padding: .55rem; gap: .4rem; }
+    .hero-mini-card strong { font-size: .76rem; }
+    .hero-mini-card small { font-size: .65rem; }
+    .hero-mini-icon { width: 1.7rem; height: 1.7rem; }
+    .auswahl { grid-template-columns: 1fr; }
+    .settings-zeile { grid-template-columns: 1fr; }
+    .fuss-rechts { align-items: flex-start; flex-direction: column; gap: .5rem; }
+    .haftung { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .scroll-reveal { opacity: 1 !important; transform: none !important; }
+    .raster::before { animation: none !important; opacity: .4; }
+  }
+
 </style>
 </head>
 <body data-theme="dark">
@@ -629,28 +939,19 @@
         </div>
         <div class="profil-karten">
           <article class="profil-karte"><h2 id="profil-fortschritt-titel">Dein Lernfortschritt</h2><p id="profil-fortschritt-text">Jede abgeschlossene Lektion bringt dich weiter.</p><div class="profil-progress"><span id="profil-progress-bar"></span></div><small id="profil-progress-label">0 % des ersten Lernziels</small></article>
-          <article class="profil-karte"><h2 id="profil-info-titel">Über dich</h2><dl class="profil-details"><div><dt id="profil-info-erfahrung">Trading-Erfahrung</dt><dd id="profil-info-level">Anfänger</dd></div><div><dt id="profil-info-avatar">Avatar</dt><dd id="profil-info-avatar-name">Doktorhut & Pfeil</dd></div><div><dt id="profil-info-market-label">Interessiert an</dt><dd id="profil-info-market">Alle Märkte</dd></div><div><dt id="profil-info-email">E-Mail</dt><dd id="profil-email">—</dd></div></dl></article>
+          <article class="profil-karte"><h2 id="profil-info-titel">Über dich</h2><dl class="profil-details"><div><dt id="profil-info-erfahrung">Trading-Erfahrung</dt><dd id="profil-info-level">Anfänger</dd></div><div><dt id="profil-info-avatar">Avatar</dt><dd id="profil-info-avatar-name">Doktorhut & Pfeil</dd></div><div><dt id="profil-info-bio-label">Über mich</dt><dd id="profil-info-bio">Noch nichts eingetragen</dd></div><div><dt id="profil-info-market-label">Interessiert an</dt><dd id="profil-info-market">Alle Märkte</dd></div><div><dt id="profil-info-email">E-Mail</dt><dd id="profil-email">—</dd></div></dl></article>
         </div>
         <p class="profil-hinweis" id="profil-hinweis">Deine Lernstatistik wird für dieses Konto gespeichert.</p>
         <button class="knopf gross" id="profil-zur-lektion" type="button">Weiterlernen</button>
       </section>
     </div>
 
-    <!-- Lernbereich: Inhalte folgen bald -->
+    <!-- Lektion (nur eingeloggt) -->
     <div class="huelle" id="seite-lektion" hidden>
-      <section class="coming-soon-page">
-        <div class="coming-orbit coming-orbit-one"></div><div class="coming-orbit coming-orbit-two"></div>
-        <div class="coming-content">
-          <span class="coming-badge"><span class="coming-dot"></span><span data-i18n="coming_status">IN ENTWICKLUNG</span></span>
-          <div class="coming-symbol" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><path d="M15 83 39 61 55 72 91 35" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M73 35h18v18" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="60" r="48" stroke="currentColor" stroke-opacity=".16" stroke-width="1.5"/></svg></div>
-          <p class="coming-eyebrow">TRADOLEARN / LEARNING HUB</p>
-          <h1><span data-i18n="coming_title_a">Dein nächster Schritt.</span><br><em data-i18n="coming_title_b">Kommt bald.</em></h1>
-          <p class="coming-description" data-i18n="coming_text">Wir bauen gerade einen Lernbereich, der Trading verständlich, interaktiv und richtig spannend macht. Die ersten Inhalte kommen bald.</p>
-          <div class="coming-features"><span><b>01</b><span data-i18n="coming_feature_1">Trading-Grundlagen</span></span><span><b>02</b><span data-i18n="coming_feature_2">Interaktive Übungen</span></span><span><b>03</b><span data-i18n="coming_feature_3">Marktverständnis</span></span></div>
-          <button class="knopf gross coming-back" type="button" id="coming-back" data-i18n="coming_back">Zur Startseite</button>
-        </div>
-        <div class="coming-footer"><span>BUILDING THE FUTURE OF LEARNING</span><span>TRL · 001</span></div>
-      </section>
+      <div class="lektion-box">
+        <h1 data-i18n="lek_titel"></h1>
+        <div id="lektion-inhalt"></div>
+      </div>
     </div>
   </main>
 
@@ -663,7 +964,7 @@
         </span>
         <span>© 2026 TradoLearn</span>
       </div>
-      <div class="haftung" data-i18n="haftung">Keine Anlageberatung.</div>
+      <div class="haftung" data-i18n="haftung">keine anlagenberatung</div>
     </div>
   </footer>
 
@@ -736,11 +1037,11 @@
   /* ======================= Übersetzungen ======================= */
   const T = {
     de: {
-      nav_about: 'Über uns', nav_support: 'Support', nav_lektion: 'Coming soon',
+      nav_about: 'Über uns', nav_support: 'Support', nav_lektion: 'Lektion',
       nav_anmelden: 'Anmelden', nav_abmelden: 'Abmelden',
       nav_start: 'Kostenlos starten', nav_zur_lektion: 'Zur Lektion',
       hero_1: 'Trading lernen.', hero_2: 'Ohne Risiko.',
-      hero_lead: 'TradoLearn entsteht gerade als Lernplattform rund um Trading. Wir arbeiten an verständlichen Inhalten, interaktiven Ideen und einem sicheren Einstieg ohne echtes Geld.',
+      hero_lead: 'TradoLearn bringt dir Trading Schritt für Schritt bei: mit kurzen Lektionen, Quizfragen und einem Simulator, in dem du mit Spielgeld übst. Du sammelst Punkte, steigst Level für Level auf und brauchst kein Vorwissen.',
       hero_mehr: 'Das bieten wir',
       sim_intro: 'Willkommen im Simulator! Du übst hier mit 1.000 € Spielgeld, ganz ohne echtes Risiko.',
       sim_s1: '1) Wähle Stückzahl und Stop-Loss.', sim_s2: '2) Klicke auf „Kaufen“.',
@@ -758,9 +1059,9 @@
       sim_ende: 'Ende! Dein Endstand: {e}.',
       off_titel: 'Das bieten wir', off_sub: 'Starte kostenlos. Mehr gibt es mit Premium.',
       off_free: 'Kostenlos', off_prem: 'Premium', prem_soon: 'Kommt bald',
-      off_f1: 'Trading-Grundlagen – kommt bald',
-      off_f2: 'Interaktive Lernbereiche – in Entwicklung',
-      off_f3: 'Neue Inhalte und Updates',
+      off_f1: 'Grundlagen-Level mit Lektionen und Quiz',
+      off_f2: 'Trading-Simulator mit 1.000 € Spielgeld',
+      off_f3: 'Punkte für jede richtige Antwort',
       off_p1: 'Weiterführende Level für Fortgeschrittene',
       off_p2: 'Punkte gegen Belohnungen einlösen',
       off_p3: 'Zusätzliche Designs zum Wechseln',
@@ -775,7 +1076,7 @@
       about_founders: 'Gründer von TradoLearn',
       support_text: 'Du hast eine Frage, einen Fehler gefunden oder eine Idee für TradoLearn? Komm auf unseren Discord-Server. Dort helfen wir dir weiter und du triffst andere, die Trading lernen.',
       support_discord: 'Discord beitreten',
-      fuss_folge: 'Weiterlernen', weiterlernen_text: 'Entdecke weitere Lerninhalte und Updates auf unseren Kanälen.', haftung: 'Keine Anlageberatung.',
+      fuss_folge: 'Weiterlernen', weiterlernen_text: 'Entdecke weitere Lerninhalte und Updates auf unseren Kanälen.', haftung: 'keine anlagenberatung',
       auth_email: 'E-Mail', auth_pw: 'Passwort', auth_abbrechen: 'Abbrechen',
       auth_login: 'Anmelden', auth_signup: 'Konto erstellen', auth_registrieren: 'Registrieren',
       auth_neu: 'Neu hier? Konto erstellen', auth_schon: 'Schon ein Konto? Anmelden',
@@ -787,19 +1088,18 @@
       err_limit: 'Zu viele Versuche. Warte kurz und probiere es noch einmal.',
       err_sonst: 'Das hat nicht geklappt: {m}',
       ok_bestaetigen: 'Fast geschafft! Bestätige den Link in deiner E-Mail und melde dich dann an.',
-      coming_status:'IN ENTWICKLUNG', coming_title_a:'Dein nächster Schritt.', coming_title_b:'Kommt bald.', coming_text:'Wir bauen gerade einen Lernbereich, der Trading verständlich, interaktiv und richtig spannend macht. Die ersten Inhalte kommen bald.', coming_feature_1:'Trading-Grundlagen', coming_feature_2:'Interaktive Übungen', coming_feature_3:'Marktverständnis', coming_back:'Zur Startseite',
-      lek_titel: 'Lerninhalte kommen bald',
+      lek_titel: 'Level 1: Was ist eine Aktie?',
       lek_start: 'Aufgaben starten', lek_frage: 'Frage {n} von {m}', lek_weiter: 'Weiter', lek_ergebnis: 'Ergebnis ansehen',
       lek_richtig: 'Richtig! +{p} Punkte', lek_falsch: 'Nicht ganz. Die richtige Antwort ist grün markiert.',
       lek_fertig: 'Level 1 geschafft!', lek_verdient: 'Du hast verdient:', lek_punkte: '{p} Punkte',
       lek_von: 'Von möglichen {m} Punkten.', lek_nochmal: 'Nochmal versuchen'
     },
     en: {
-      nav_about: 'About us', nav_support: 'Support', nav_lektion: 'Coming soon',
+      nav_about: 'About us', nav_support: 'Support', nav_lektion: 'Lesson',
       nav_anmelden: 'Sign in', nav_abmelden: 'Sign out',
       nav_start: 'Start for free', nav_zur_lektion: 'Go to lesson',
       hero_1: 'Learn trading.', hero_2: 'Without the risk.',
-      hero_lead: 'TradoLearn is being built as a learning platform for trading. We are working on clear content, interactive ideas and a safe introduction without real money.',
+      hero_lead: 'TradoLearn teaches you trading step by step with short lessons, quizzes and a simulator where you practice with play money. Earn points, move up level by level, and no prior knowledge is needed.',
       hero_mehr: 'What we offer',
       sim_intro: 'Welcome to the simulator! You practice here with €1,000 of play money, with no real risk.',
       sim_s1: '1) Pick the number of shares and stop-loss.', sim_s2: '2) Click "Buy".',
@@ -817,9 +1117,9 @@
       sim_ende: 'Done! Your final balance: {e}.',
       off_titel: 'What we offer', off_sub: 'Start for free. There is more with Premium.',
       off_free: 'Free', off_prem: 'Premium', prem_soon: 'Coming soon',
-      off_f1: 'Trading fundamentals — coming soon',
-      off_f2: 'Interactive learning spaces — in development',
-      off_f3: 'New content and updates',
+      off_f1: 'Beginner levels with lessons and quizzes',
+      off_f2: 'Trading simulator with €1,000 play money',
+      off_f3: 'Points for every correct answer',
       off_p1: 'Advanced levels for experienced learners',
       off_p2: 'Redeem points for rewards',
       off_p3: 'Extra themes you can switch between',
@@ -834,7 +1134,7 @@
       about_founders: 'Founders of TradoLearn',
       support_text: 'Have a question, found a bug or got an idea for TradoLearn? Join our Discord server. We will help you there, and you can meet others who are learning trading.',
       support_discord: 'Join Discord',
-      fuss_folge: 'Keep learning', weiterlernen_text: 'Discover more learning content and updates on our channels.', haftung: 'Not investment advice.',
+      fuss_folge: 'Keep learning', weiterlernen_text: 'Discover more learning content and updates on our channels.', haftung: 'not investment advice',
       auth_email: 'Email', auth_pw: 'Password', auth_abbrechen: 'Cancel',
       auth_login: 'Sign in', auth_signup: 'Create account', auth_registrieren: 'Sign up',
       auth_neu: 'New here? Create account', auth_schon: 'Already have an account? Sign in',
@@ -846,8 +1146,7 @@
       err_limit: 'Too many attempts. Wait a moment and try again.',
       err_sonst: 'That did not work: {m}',
       ok_bestaetigen: 'Almost there! Confirm the link in your email, then sign in.',
-      coming_status:'IN DEVELOPMENT', coming_title_a:'Your next step.', coming_title_b:'Coming soon.', coming_text:'We are building a learning hub that makes trading clear, interactive and genuinely engaging. The first content is coming soon.', coming_feature_1:'Trading fundamentals', coming_feature_2:'Interactive practice', coming_feature_3:'Market understanding', coming_back:'Back to home',
-      lek_titel: 'Learning content coming soon',
+      lek_titel: 'Level 1: What is a stock?',
       lek_start: 'Start the questions', lek_frage: 'Question {n} of {m}', lek_weiter: 'Next', lek_ergebnis: 'See result',
       lek_richtig: 'Correct! +{p} points', lek_falsch: 'Not quite. The right answer is marked green.',
       lek_fertig: 'Level 1 complete!', lek_verdient: 'You earned:', lek_punkte: '{p} points',
@@ -949,7 +1248,7 @@
   function aktualisiere(session) {
     window.__tradolearnSessionEmail = session?.user?.email || '';
     eingeloggt = !!session;
-    $('nav-lektion').hidden = true;
+    $('nav-lektion').hidden = !eingeloggt;
     $('nav-profil').hidden = !eingeloggt;
     renderNavAvatar();
     $('nav-einstellungen').hidden = !eingeloggt;
@@ -976,15 +1275,15 @@
     const created=stats.createdAt||saved.updatedAt||'';
     $('profil-seit').textContent=de?'Dein persönlicher Lernbereich':'Your personal learning space';
     $('profil-stat-punkte-label').textContent=de?'Punkte gesammelt':'Points earned'; $('profil-stat-punkte').textContent=String(Number(stats.points)||0); $('profil-stat-punkte-hinweis').textContent=de?'Aus abgeschlossenen Quizfragen':'From completed quiz questions';
-    $('profil-stat-level-label').textContent=de?'Lerninhalte':'Learning content'; $('profil-stat-level').textContent=de?'Bald':'Soon'; $('profil-stat-level-hinweis').textContent=de?'In Entwicklung':'In development';
+    $('profil-stat-level-label').textContent=de?'Abgeschlossene Lektionen':'Lessons completed'; $('profil-stat-level').textContent=String(Number(stats.lessonsCompleted)||0); $('profil-stat-level-hinweis').textContent=de?'Dein Lernfortschritt':'Your learning progress';
     $('profil-stat-aktiv-label').textContent=de?'Erste Aktivität':'First activity';
     let joined=de?'Heute':'Today'; if(created){const d=new Date(created); if(!Number.isNaN(d.getTime()))joined=new Intl.DateTimeFormat(de?'de-DE':'en-GB',{day:'2-digit',month:'short',year:'numeric'}).format(d);}
     $('profil-stat-aktiv').textContent=joined; $('profil-stat-aktiv-hinweis').textContent=de?'Erste abgeschlossene Lektion':'First completed lesson';
-    $('profil-fortschritt-titel').textContent=de?'Dein Lernbereich':'Your learning space'; $('profil-fortschritt-text').textContent=de?'Die ersten Lerninhalte sind in Arbeit. Wir bereiten gerade den Start vor.':'The first learning content is in the works. We are preparing for launch.';
-    $('profil-progress-bar').style.width='0%'; $('profil-progress-label').textContent=de?'Coming soon · Inhalte folgen':'Coming soon · Content is on the way';
-    $('profil-info-titel').textContent=de?'Über dich':'About you'; $('profil-info-erfahrung').textContent=de?'Trading-Erfahrung':'Trading experience'; $('profil-info-level').textContent=levels[saved.level]||levels.anfaenger; $('profil-info-avatar').textContent=de?'Avatar':'Avatar'; $('profil-info-avatar-name').textContent=avatarNames[Math.max(0,Math.min(5,(parseInt(String(saved.avatar||'avatar1').replace('avatar',''),10)||1)-1))]; $('profil-info-market-label').textContent=de?'Interessiert an':'Interested in'; const markets={all:de?'Alle Märkte':'All markets',stocks:de?'Aktien':'Stocks',crypto:de?'Kryptowährungen':'Cryptocurrency',forex:de?'Forex':'Forex',indices:de?'Indizes':'Indices',commodities:de?'Rohstoffe':'Commodities'}; $('profil-info-market').textContent=markets[saved.favoriteMarket||'all']||markets.all; $('profil-info-email').textContent=de?'E-Mail':'Email'; $('profil-email').textContent=userEmail||'—';
+    $('profil-fortschritt-titel').textContent=de?'Dein Lernfortschritt':'Your learning progress'; $('profil-fortschritt-text').textContent=de?'Schließe Quizfragen und Lektionen ab, um hier deinen Fortschritt zu sehen.':'Complete quiz questions and lessons to track your progress here.';
+    const pct=Math.min(100,Math.round((Number(stats.lessonsCompleted)||0)/5*100)); $('profil-progress-bar').style.width=pct+'%'; $('profil-progress-label').textContent=de?`${pct} % des ersten Lernziels`:`${pct}% of your first learning goal`;
+    $('profil-info-titel').textContent=de?'Über dich':'About you'; $('profil-info-erfahrung').textContent=de?'Trading-Erfahrung':'Trading experience'; $('profil-info-level').textContent=levels[saved.level]||levels.anfaenger; $('profil-info-avatar').textContent=de?'Avatar':'Avatar'; $('profil-info-avatar-name').textContent=avatarNames[Math.max(0,Math.min(5,(parseInt(String(saved.avatar||'avatar1').replace('avatar',''),10)||1)-1))]; $('profil-info-bio-label').textContent=de?'Über mich':'About me'; $('profil-info-bio').textContent=String(saved.bio||'').trim()||(de?'Noch nichts eingetragen':'Nothing added yet'); $('profil-info-market-label').textContent=de?'Interessiert an':'Interested in'; const markets={all:de?'Alle Märkte':'All markets',stocks:de?'Aktien':'Stocks',crypto:de?'Kryptowährungen':'Cryptocurrency',forex:de?'Forex':'Forex',indices:de?'Indizes':'Indices',commodities:de?'Rohstoffe':'Commodities'}; $('profil-info-market').textContent=markets[saved.favoriteMarket||'all']||markets.all; $('profil-info-email').textContent=de?'E-Mail':'Email'; $('profil-email').textContent=userEmail||'—';
     $('profil-hinweis').textContent=de?'Deine Profil-Auswahl wird mit deinen Einstellungen gespeichert. Lernstatistiken werden in diesem Browser pro Konto geführt.':'Your profile choices are saved with your settings. Learning stats are stored per account in this browser.';
-    $('profil-zur-lektion').textContent=de?'Lernbereich ansehen':'View learning hub'; $('profil-bearbeiten').textContent=de?'Profil bearbeiten':'Edit profile';
+    $('profil-zur-lektion').textContent=de?'Weiterlernen':'Continue learning'; $('profil-bearbeiten').textContent=de?'Profil bearbeiten':'Edit profile';
   }
   $('profil-bearbeiten').addEventListener('click',()=>settingsOpen());
   $('profil-zur-lektion').addEventListener('click',()=>location.hash='#lektion');
@@ -993,7 +1292,7 @@
   let setupStep = 0;
   let setupEditing = false;
   let setupOriginal = null;
-  const setupDefaults = { language: lang, theme: 'dark', level: 'anfaenger', username: '', avatar: 'avatar1', avatarShape: 'round', avatarColor: 'dark', favoriteMarket: 'all' };
+  const setupDefaults = { language: lang, theme: 'dark', level: 'anfaenger', username: '', avatar: 'avatar1', avatarShape: 'round', avatarColor: 'dark', bio: '', favoriteMarket: 'all' };
   let setupValues = { ...setupDefaults };
   const setupSteps = [
     { title:{de:'Bevor wir starten',en:'Before we start'}, desc:{de:'Du richtest TradoLearn jetzt Schritt für Schritt ein. Keine Sorge: Alle Angaben kannst du später in den Einstellungen ändern.',en:'We’ll set up TradoLearn one step at a time. Don’t worry — you can change every choice later in Settings.'}, type:'welcome' },
@@ -1107,6 +1406,7 @@
       row(de?'Design':'Appearance',de?'Helles oder dunkles Design':'Light or dark appearance',`<select id="pref-theme"><option value="light" ${v.theme==='light'?'selected':''}>${de?'Hell':'Light'}</option><option value="dark" ${v.theme==='dark'?'selected':''}>${de?'Dunkel':'Dark'}</option></select>`)+
       row(de?'Trading-Erfahrung':'Trading experience',de?'Nur für die Statistik':'For statistics only',`<select id="pref-level"><option value="anfaenger" ${v.level==='anfaenger'?'selected':''}>${de?'Anfänger':'Beginner'}</option><option value="beschaeftigt" ${v.level==='beschaeftigt'?'selected':''}>${de?'Schon damit beschäftigt':'Some experience'}</option><option value="pro" ${v.level==='pro'?'selected':''}>${de?'Fortgeschritten / Profi':'Advanced / Pro'}</option></select>`)+
       row(de?'Benutzername':'Username',de?'3–20 Zeichen':'3–20 characters',`<input id="pref-username" maxlength="20" minlength="3" value="${String(v.username||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}">`)+
+      row(de?'Über mich':'About me',de?'Kurzer Text, der in deinem Profil erscheint':'A short description shown on your profile',`<textarea id="pref-bio" maxlength="160" rows="3" placeholder="${de?'Ein paar Worte über dich …':'A few words about you …'}">${String(v.bio||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</textarea>`)+
       row(de?'Interessiert an':'Interested in',de?'Dein bevorzugter Markt':'Your preferred market',`<select id="pref-market">${avatarSelectOptions([{value:'all',de:'Alle Märkte',en:'All markets'},{value:'stocks',de:'Aktien',en:'Stocks'},{value:'crypto',de:'Kryptowährungen',en:'Cryptocurrency'},{value:'forex',de:'Forex',en:'Forex'},{value:'indices',de:'Indizes',en:'Indices'},{value:'commodities',de:'Rohstoffe',en:'Commodities'}],v.favoriteMarket||'all',de)}</select>`)+
       row(de?'Profilbild':'Profile picture',de?'Passe dein Avatar an – mit Pfeilen, Zufall und Farbauswahl.':'Customize your avatar with arrows, random and colors.',avatarMakerMarkup('pref',v,de));
     bindAvatarMaker($('settings-inhalt').querySelector('[data-avatar-maker="pref"]'),'pref',settingsDraft,de);
@@ -1123,7 +1423,7 @@
     if(username.length<3||username.length>20||!/^[\p{L}\p{N}_]+$/u.test(username)){
       $('settings-status').textContent=de?'Bitte einen Benutzernamen mit 3–20 Buchstaben, Zahlen oder Unterstrichen eingeben.':'Enter a username with 3–20 letters, numbers or underscores.'; $('pref-username').focus(); return;
     }
-    settingsDraft.language=$('pref-language').value; settingsDraft.theme=$('pref-theme').value; settingsDraft.level=$('pref-level').value; settingsDraft.username=username; settingsDraft.favoriteMarket=$('pref-market')?.value||'all';
+    settingsDraft.language=$('pref-language').value; settingsDraft.theme=$('pref-theme').value; settingsDraft.level=$('pref-level').value; settingsDraft.username=username; settingsDraft.bio=($('pref-bio')?.value||'').trim().slice(0,160); settingsDraft.favoriteMarket=$('pref-market')?.value||'all';
     try { const old=JSON.parse(localStorage.getItem(setupKey())||'{}'); localStorage.setItem(setupKey(),JSON.stringify({...old,...settingsDraft,completed:true,updatedAt:new Date().toISOString()})); localStorage.setItem('tradolearn-lang',settingsDraft.language); localStorage.setItem('tradolearn-theme',settingsDraft.theme); } catch(e) {}
     setLang(settingsDraft.language,true); applyTheme(settingsDraft.theme); renderNavAvatar(); if(location.hash==='#profil')profilRendern(); $('settings-fenster').close();
   }
@@ -1433,9 +1733,106 @@
   }
   window.addEventListener('resize', simZeichne);
 
-  /* ======================= Coming-soon Lernbereich ======================= */
-  function starteLektion() { /* Lerninhalte sind noch nicht veröffentlicht. */ }
-  $('coming-back').addEventListener('click', () => { location.hash = '#home'; });
+  /* ======================= Lektion ======================= */
+  const LEKTION = {
+    de: {
+      text: [
+        'Eine Aktie ist ein kleiner Anteil an einer Firma. Wenn du eine Aktie kaufst, gehört dir ein winziges Stück davon.',
+        'Der Preis einer Aktie ändert sich ständig. Wollen viele Leute sie kaufen, steigt er meistens. Wollen viele sie verkaufen, fällt er.',
+        'Im Chart zeigt eine Kerze, was der Preis in einer bestimmten Zeit gemacht hat. Grün heißt: gestiegen. Rot heißt: gefallen.'
+      ],
+      fragen: [
+        { f: 'Was bekommst du, wenn du eine Aktie kaufst?', o: ['Ein kleines Stück der Firma', 'Einen Kredit an die Firma', 'Einen Gutschein für die Firma'], r: 0 },
+        { f: 'Was passiert meistens mit dem Preis, wenn viele Leute die Aktie kaufen wollen?', o: ['Er steigt', 'Er fällt', 'Er bleibt immer gleich'], r: 0 },
+        { f: 'Was zeigt eine rote Kerze im Chart?', o: ['Der Preis ist gestiegen', 'Der Preis ist gefallen', 'Die Börse hat zu'], r: 1 }
+      ]
+    },
+    en: {
+      text: [
+        'A stock is a small share of a company. When you buy one, you own a tiny piece of it.',
+        'The price of a stock changes all the time. When many people want to buy it, the price usually rises. When many want to sell, it falls.',
+        'In a chart, a candle shows what the price did over a period of time. Green means it rose. Red means it fell.'
+      ],
+      fragen: [
+        { f: 'What do you get when you buy a stock?', o: ['A small piece of the company', 'A loan to the company', 'A voucher for the company'], r: 0 },
+        { f: 'What usually happens to the price when many people want to buy the stock?', o: ['It rises', 'It falls', 'It always stays the same'], r: 0 },
+        { f: 'What does a red candle show in the chart?', o: ['The price rose', 'The price fell', 'The market is closed'], r: 1 }
+      ]
+    }
+  };
+  const PUNKTE = 10;
+  let nummer = 0, punkte = 0;
+
+  function el(tag, klasse, text) {
+    const e = document.createElement(tag);
+    if (klasse) e.className = klasse;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function starteLektion() {
+    nummer = -1; punkte = 0;
+    const box = $('lektion-inhalt');
+    box.replaceChildren();
+    const wissen = el('div', 'box');
+    LEKTION[lang].text.forEach(s => wissen.appendChild(el('p', null, s)));
+    box.appendChild(wissen);
+    const los = el('button', 'knopf', t('lek_start'));
+    los.type = 'button';
+    los.addEventListener('click', naechsteFrage);
+    box.appendChild(los);
+  }
+
+  function naechsteFrage() {
+    nummer++;
+    const fragen = LEKTION[lang].fragen;
+    const box = $('lektion-inhalt');
+    box.replaceChildren();
+    if (nummer >= fragen.length) { zeigeErgebnis(box, fragen.length); return; }
+
+    const f = fragen[nummer];
+    box.appendChild(el('p', 'fortschritt', t('lek_frage', { n: nummer + 1, m: fragen.length })));
+    const k = el('div', 'box');
+    k.appendChild(el('h3', null, f.f));
+    const liste = el('div', 'optionen');
+    const hinweis = el('p', 'hinweis');
+    const weiter = el('button', 'knopf', t(nummer === fragen.length - 1 ? 'lek_ergebnis' : 'lek_weiter'));
+    weiter.type = 'button'; weiter.hidden = true;
+    weiter.addEventListener('click', naechsteFrage);
+
+    f.o.forEach((text, i) => {
+      const b = el('button', 'option', text);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        liste.querySelectorAll('button').forEach(x => { x.disabled = true; });
+        if (i === f.r) {
+          b.classList.add('richtig'); punkte += PUNKTE;
+          hinweis.textContent = t('lek_richtig', { p: PUNKTE });
+        } else {
+          b.classList.add('falsch');
+          liste.children[f.r].classList.add('richtig');
+          hinweis.textContent = t('lek_falsch');
+        }
+        weiter.hidden = false;
+      });
+      liste.appendChild(b);
+    });
+    k.append(liste, hinweis);
+    box.append(k, weiter);
+  }
+
+  function zeigeErgebnis(box, anzahl) {
+    const k = el('div', 'box');
+    k.appendChild(el('h3', null, t('lek_fertig')));
+    k.appendChild(el('p', null, t('lek_verdient')));
+    k.appendChild(el('div', 'punkte', t('lek_punkte', { p: punkte })));
+    k.appendChild(el('p', null, t('lek_von', { m: anzahl * PUNKTE })));
+    try { const stats=profilStatsLaden(); stats.points=(Number(stats.points)||0)+punkte; stats.lessonsCompleted=(Number(stats.lessonsCompleted)||0)+1; stats.createdAt=stats.createdAt||new Date().toISOString(); stats.lastCompletedAt=new Date().toISOString(); localStorage.setItem(profilStatKey(),JSON.stringify(stats)); } catch(e) {}
+    const nochmal = el('button', 'knopf', t('lek_nochmal'));
+    nochmal.type = 'button';
+    nochmal.addEventListener('click', starteLektion);
+    box.append(k, nochmal);
+  }
 
   /* ======================= Sprachauswahl ======================= */
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
