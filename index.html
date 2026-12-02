@@ -842,8 +842,8 @@
           <div class="hero-candles">
             <span class="hero-candle up" style="--h:29%;--delay:.08s"><b></b></span><span class="hero-candle down" style="--h:38%;--delay:.15s"><b></b></span><span class="hero-candle up" style="--h:46%;--delay:.22s"><b></b></span><span class="hero-candle up" style="--h:34%;--delay:.29s"><b></b></span><span class="hero-candle down" style="--h:52%;--delay:.36s"><b></b></span><span class="hero-candle up" style="--h:59%;--delay:.43s"><b></b></span><span class="hero-candle up" style="--h:48%;--delay:.50s"><b></b></span><span class="hero-candle down" style="--h:67%;--delay:.57s"><b></b></span><span class="hero-candle up" style="--h:73%;--delay:.64s"><b></b></span><span class="hero-candle up" style="--h:62%;--delay:.71s"><b></b></span><span class="hero-candle down" style="--h:81%;--delay:.78s"><b></b></span><span class="hero-candle up" style="--h:88%;--delay:.85s"><b></b></span><span class="hero-candle up" style="--h:77%;--delay:.92s"><b></b></span><span class="hero-candle up" style="--h:94%;--delay:.99s"><b></b></span>
           </div>
-          <div class="hero-mini-card one"><span class="hero-mini-icon">↗</span><span><strong>Trading verstehen</strong><small>Schritt für Schritt lernen</small></span></div>
-          <div class="hero-mini-card two"><span class="hero-mini-icon">✓</span><span><strong>Ohne echtes Risiko</strong><small>Mit Spielgeld üben</small></span></div>
+          <div class="hero-mini-card one"><span class="hero-mini-icon">↗</span><span><strong data-i18n="hero_card_understand">Trading verstehen</strong><small data-i18n="hero_card_steps">Schritt für Schritt lernen</small></span></div>
+          <div class="hero-mini-card two"><span class="hero-mini-icon">✓</span><span><strong data-i18n="hero_card_risk">Ohne echtes Risiko</strong><small data-i18n="hero_card_practice">Mit Spielgeld üben</small></span></div>
         </div>
 
       </section>
@@ -876,7 +876,7 @@
 
       <section class="sektion sim-sektion" aria-label="Trading Simulator">
         <div class="sim" id="simulator">
-          <div class="sim-toolbar"><span class="sim-live-dot" aria-hidden="true"></span><span class="sim-toolbar-title">TRADOLEARN</span><span class="sim-toolbar-tag">PAPER TRADING</span></div>
+          <div class="sim-toolbar"><span class="sim-live-dot" aria-hidden="true"></span><span class="sim-toolbar-title">TRADOLEARN</span><span class="sim-toolbar-tag" data-i18n="paper_trading">PAPER TRADING</span></div>
           <canvas id="chart" aria-label="Kerzen-Chart"></canvas>
           <div class="chips">
             <span class="chip"><span data-i18n="sim_geld"></span>: <b id="v-geld"></b></span>
@@ -936,8 +936,7 @@
         </section>
         <div class="about-signoff">
           <p data-i18n="about_closing"></p>
-          <strong>Simon &amp; Erik</strong>
-          <span data-i18n="about_founders"></span>
+          <strong>Team TradoLearn</strong>
         </div>
       </article>
     </div>
@@ -967,7 +966,7 @@
         </div>
         <div class="profil-karten">
           <article class="profil-karte"><h2 id="profil-fortschritt-titel">Dein Lernbereich</h2><p id="profil-fortschritt-text">Die Lerninhalte werden gerade vorbereitet.</p><div class="profil-progress"><span id="profil-progress-bar"></span></div><small id="profil-progress-label">Kommt bald</small></article>
-          <article class="profil-karte"><h2 id="profil-info-titel">Über dich</h2><dl class="profil-details"><div><dt id="profil-info-erfahrung">Trading-Erfahrung</dt><dd id="profil-info-level">Anfänger</dd></div><div><dt id="profil-info-avatar">Avatar</dt><dd id="profil-info-avatar-name">Doktorhut & Pfeil</dd></div><div><dt id="profil-info-bio-label">Über mich</dt><dd id="profil-info-bio">Noch nichts eingetragen</dd></div><div><dt id="profil-info-market-label">Interessiert an</dt><dd id="profil-info-market">Alle Märkte</dd></div><div><dt id="profil-info-email">E-Mail</dt><dd id="profil-email">—</dd></div></dl></article>
+          <article class="profil-karte"><h2 id="profil-info-titel">Über dich</h2><dl class="profil-details"><div><dt id="profil-info-erfahrung">Trading-Erfahrung</dt><dd id="profil-info-level">Anfänger</dd></div><div><dt id="profil-info-avatar">Avatar</dt><dd id="profil-info-avatar-name">Doktorhut & Pfeil</dd></div><div><dt id="profil-info-market-label">Interessiert an</dt><dd id="profil-info-market">Alle Märkte</dd></div><div><dt id="profil-info-email">E-Mail</dt><dd id="profil-email">—</dd></div></dl></article>
         </div>
         <p class="profil-hinweis" id="profil-hinweis">Deine Lernstatistik wird für dieses Konto gespeichert.</p>
         <button class="knopf gross" id="profil-zur-lektion" type="button">Weiterlernen</button>
@@ -1053,19 +1052,19 @@
   );
 
   /* Hier später deine echten Links eintragen (leer = Link noch inaktiv) */
-  const LINKS = { instagram: 'https://www.instagram.com/trado_learn/', youtube: 'https://www.youtube.com/channel/UClBHgauZsPun2k3WIIir7tQ', tiktok: 'https://www.tiktok.com/@tradolearn', discord: 'https://discord.gg/QcwsYu7Pfz' };
+  const LINKS = { instagram: 'https://www.instagram.com/trado_learn/', youtube: 'https://www.youtube.com/channel/UClBHgauZsPun2k3WIIir7tQ', tiktok: 'https://www.tiktok.com/@tradolearn', discord: 'https://discord.gg/T98rqhxjDX' };
 
   const $ = (id) => document.getElementById(id);
 
   /* ======================= Übersetzungen ======================= */
   const T = {
     de: {
-      nav_about: 'Über uns', nav_support: 'Support', nav_lektion: 'Lektion',
+      nav_about: 'Über uns', nav_support: 'Support', nav_lektion: 'Lernbereich', paper_trading: 'SIMULATION',
       nav_anmelden: 'Anmelden', nav_abmelden: 'Abmelden',
       nav_start: 'Kostenlos starten', nav_zur_lektion: 'Demnächst',
       hero_1: 'Trading lernen.', hero_2: 'Ohne Risiko.',
       hero_lead: 'Entdecke Trading, aktuelle Marktbewegungen und technische Analyse. Der interaktive Simulator lässt dich Kursverläufe mit virtuellem Geld ausprobieren – ganz ohne echtes Risiko.',
-      hero_mehr: 'Das bieten wir',
+      hero_mehr: 'Das bieten wir', hero_card_understand: 'Trading verstehen', hero_card_steps: 'Schritt für Schritt lernen', hero_card_risk: 'Ohne echtes Risiko', hero_card_practice: 'Mit Spielgeld üben',
       sim_intro: 'Willkommen im Simulator! Du übst hier mit 1.000 € Spielgeld, ganz ohne echtes Risiko.',
       sim_s1: '1) Wähle Stückzahl und Stop-Loss.', sim_s2: '2) Klicke auf „Kaufen“.',
       sim_s3: '3) Mit „Nächste Kerze“ läuft die Zeit weiter.', sim_s4: '4) Verkaufe, wenn du zufrieden bist.',
@@ -1088,15 +1087,15 @@
       off_p1: 'Weiterführende Level für Fortgeschrittene',
       off_p2: 'Punkte gegen Belohnungen einlösen',
       off_p3: 'Zusätzliche Designs zum Wechseln',
-      about_title: 'Zwei Freunde. Eine Vision. TradoLearn.',
-      about_intro: 'Wir sind Simon und Erik, zwei Schulfreunde mit einer gemeinsamen Vision: eine Plattform aufzubauen, die Trading verständlicher macht und Menschen dabei hilft, ihren eigenen Weg in diesem Bereich zu finden. Die Idee zu TradoLearn entstand aus einem Traum. Aus diesem Traum wollen wir Schritt für Schritt etwas Echtes machen – einen Ort, an dem jeder Trading kennenlernen und sein Wissen weiterentwickeln kann.',
-      about_values_title: 'Was uns wichtig ist',
-      about_values_text: 'Trading ist mehr als Charts und Zahlen. Es geht darum, Märkte zu verstehen, Strategien kennenzulernen und fundierte Entscheidungen treffen zu können. Deshalb möchten wir verschiedene Bereiche verbinden: von Trading-Strategien und technischer Analyse über aktuelle Markttrends bis hin zu Trading-Psychologie und Risikomanagement. Wir wollen nicht einfach bestehende Inhalte wiederholen, sondern aktuelle Entwicklungen aufgreifen und das Lernerlebnis laufend verbessern.',
-      about_together_title: 'Gemeinsam besser werden',
-      about_together_text: 'TradoLearn befindet sich noch im Aufbau. Wir stehen am Anfang unserer Reise, haben viele Ideen und arbeiten daran, unsere Vision Wirklichkeit werden zu lassen. Unser Ziel ist eine vielseitige Lernplattform, die sowohl Einsteigern als auch Fortgeschrittenen etwas bietet. Mit interaktiven Lerninhalten möchten wir Wissen nicht nur vermitteln, sondern Lernen interessanter und zugänglicher machen.',
-      about_belief_text: 'Wir glauben, dass Lernen nie aufhört. Genau diese Einstellung möchten wir in TradoLearn einbringen.',
-      about_closing: 'Das ist TradoLearn. Unsere Idee, unser Antrieb und der Anfang von etwas, das wir gemeinsam aufbauen. Schön, dass du hier bist.',
-      about_founders: 'Gründer von TradoLearn',
+      about_title: 'Team TradoLearn',
+      about_intro: 'TradoLearn entsteht aus der Idee, Trading verständlicher zu machen. Wir möchten einen Ort schaffen, an dem man sich in Ruhe mit Märkten, Charts und verschiedenen Handelsansätzen beschäftigen kann – ohne so zu tun, als wäre Trading einfach oder ohne Risiko. Die Plattform wächst nach und nach, und wir arbeiten daran, dass aus der Idee ein hilfreiches Angebot wird.',
+      about_values_title: 'Worum es hier geht',
+      about_values_text: 'Zum Trading gehören mehr als Ein- und Ausstiegspunkte. Märkte bewegen sich, Nachrichten verändern die Stimmung und auch die eigenen Entscheidungen spielen eine Rolle. Deshalb soll es bei TradoLearn um Strategien, Chartanalyse, aktuelle Entwicklungen, Trading-Psychologie und Risikomanagement gehen. Die Inhalte sollen praktisch und verständlich sein – nicht komplizierter, als sie sein müssen.',
+      about_together_title: 'Noch im Aufbau',
+      about_together_text: 'Die Website ist noch nicht fertig und manche Bereiche sind deshalb noch gesperrt. Wir bauen sie Schritt für Schritt aus. Langfristig soll TradoLearn sowohl für Menschen geeignet sein, die gerade erst anfangen, als auch für diejenigen, die schon etwas Erfahrung mitbringen.',
+      about_belief_text: 'Bis dahin gibt es bereits den Simulator zum Ausprobieren. Weitere Lerninhalte folgen, sobald sie bereit sind.',
+      about_closing: 'Danke, dass du vorbeischaust und TradoLearn auf diesem Weg begleitest.',
+      about_founders: 'Team TradoLearn',
       support_text: 'Du hast eine Frage, einen Fehler gefunden oder eine Idee für TradoLearn? Komm auf unseren Discord-Server. Dort helfen wir dir weiter und du triffst andere, die Trading lernen.',
       support_discord: 'Discord beitreten',
       fuss_folge: 'Weiterlernen', weiterlernen_text: 'Entdecke weitere Lerninhalte und Updates auf unseren Kanälen.', haftung: 'keine anlagenberatung',
@@ -1118,12 +1117,12 @@
       lek_von: 'Von möglichen {m} Punkten.', lek_nochmal: 'Nochmal versuchen'
     },
     en: {
-      nav_about: 'About us', nav_support: 'Support', nav_lektion: 'Lesson',
+      nav_about: 'About us', nav_support: 'Support', nav_lektion: 'Learning area', paper_trading: 'PAPER TRADING',
       nav_anmelden: 'Sign in', nav_abmelden: 'Sign out',
       nav_start: 'Start for free', nav_zur_lektion: 'Coming soon',
       hero_1: 'Learn trading.', hero_2: 'Without the risk.',
       hero_lead: 'Explore trading, current market movements and technical analysis. The interactive simulator lets you experiment with price movements using virtual money — without real risk.',
-      hero_mehr: 'What we offer',
+      hero_mehr: 'What we offer', hero_card_understand: 'Understand trading', hero_card_steps: 'Learn step by step', hero_card_risk: 'No real-money risk', hero_card_practice: 'Practise with virtual money',
       sim_intro: 'Welcome to the simulator! You practice here with €1,000 of play money, with no real risk.',
       sim_s1: '1) Pick the number of shares and stop-loss.', sim_s2: '2) Click "Buy".',
       sim_s3: '3) "Next candle" moves time forward.', sim_s4: '4) Sell when you are happy.',
@@ -1146,15 +1145,15 @@
       off_p1: 'Advanced levels for experienced learners',
       off_p2: 'Redeem points for rewards',
       off_p3: 'Extra themes you can switch between',
-      about_title: 'Two friends. One vision. TradoLearn.',
-      about_intro: 'We are Simon and Erik, two school friends with a shared vision: to build a platform that makes trading easier to understand and helps people find their own way into this field. TradoLearn started as a dream. Step by step, we want to turn that dream into something real—a place where anyone can explore trading and grow their knowledge.',
-      about_values_title: 'What matters to us',
-      about_values_text: 'Trading is more than charts and numbers. It is about understanding markets, learning different strategies and making informed decisions. That is why we want to bring several areas together: trading strategies, technical analysis, current market trends, trading psychology and risk management. Rather than simply repeating existing content, we want to cover relevant developments and keep improving the learning experience.',
-      about_together_title: 'Getting better together',
-      about_together_text: 'TradoLearn is still being built. We are at the beginning of our journey, full of ideas and working to turn our vision into reality. Our goal is to create a versatile learning platform for beginners and more experienced learners alike. With interactive content, we want to make learning not only informative, but also more engaging and accessible.',
-      about_belief_text: 'We believe learning never stops. That is exactly the mindset we want to bring to TradoLearn.',
-      about_closing: 'This is TradoLearn: our idea, our motivation and the beginning of something we are building together. We are glad you are here.',
-      about_founders: 'Founders of TradoLearn',
+      about_title: 'Team TradoLearn',
+      about_intro: 'TradoLearn grew from a simple idea: make trading easier to understand. We want to create a place where people can take their time exploring markets, charts and different approaches to trading—without pretending that trading is easy or risk-free. The platform is still taking shape, and we are working to turn the idea into something genuinely useful.',
+      about_values_title: 'What it is about',
+      about_values_text: 'Trading is about more than entry and exit points. Markets move, news changes sentiment, and our own decisions matter too. That is why TradoLearn will cover strategies, chart analysis, current developments, trading psychology and risk management. The content should be practical and clear—not more complicated than it needs to be.',
+      about_together_title: 'Still in progress',
+      about_together_text: 'The website is not finished yet, so some areas are still locked. We are building it step by step. Over time, TradoLearn should be useful both to people who are just starting out and to those who already have some experience.',
+      about_belief_text: 'For now, you can already try out the simulator. More learning content will follow when it is ready.',
+      about_closing: 'Thanks for stopping by and being here while TradoLearn takes shape.',
+      about_founders: 'Team TradoLearn',
       support_text: 'Have a question, found a bug or got an idea for TradoLearn? Join our Discord server. We will help you there, and you can meet others who are learning trading.',
       support_discord: 'Join Discord',
       fuss_folge: 'Keep learning', weiterlernen_text: 'Discover more learning content and updates on our channels.', haftung: 'not investment advice',
@@ -1188,6 +1187,10 @@
     document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     $('nav-lektion').closest('nav').setAttribute('aria-label', lang === 'de' ? 'Hauptmenü' : 'Main menu');
+    const themeLabel = lang === 'de' ? (document.body.dataset.theme === 'light' ? 'Zum dunklen Design wechseln' : 'Zum hellen Design wechseln') : (document.body.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    $('theme-toggle')?.setAttribute('aria-label', themeLabel); $('theme-toggle')?.setAttribute('title', themeLabel);
+    $('chart')?.setAttribute('aria-label', lang === 'de' ? 'Kerzen-Chart' : 'Candlestick chart');
+    document.querySelector('.sim-sektion')?.setAttribute('aria-label', lang === 'de' ? 'Trading-Simulator' : 'Trading simulator');
   }
   function setLang(l, persist=true) {
     lang = l;
@@ -1342,7 +1345,7 @@
     $('profil-stat-aktiv').textContent=joined; $('profil-stat-aktiv-hinweis').textContent=de?'Dein TradoLearn-Konto':'Your TradoLearn account';
     $('profil-fortschritt-titel').textContent=de?'Dein Lernbereich':'Your learning area'; $('profil-fortschritt-text').textContent=de?'Die Lerninhalte werden gerade vorbereitet.':'The learning content is being prepared.';
     const pct=0; $('profil-progress-bar').style.width='0%'; $('profil-progress-label').textContent=de?'Kommt bald':'Coming soon';
-    $('profil-info-titel').textContent=de?'Über dich':'About you'; $('profil-info-erfahrung').textContent=de?'Trading-Erfahrung':'Trading experience'; $('profil-info-level').textContent=levels[saved.level]||levels.anfaenger; $('profil-info-avatar').textContent=de?'Avatar':'Avatar'; $('profil-info-avatar-name').textContent=avatarNames[Math.max(0,Math.min(5,(parseInt(String(saved.avatar||'avatar1').replace('avatar',''),10)||1)-1))]; $('profil-info-bio-label').textContent=de?'Über mich':'About me'; $('profil-info-bio').textContent=String(saved.bio||'').trim()||(de?'Noch nichts eingetragen':'Nothing added yet'); $('profil-info-market-label').textContent=de?'Interessiert an':'Interested in'; const markets={all:de?'Alle Märkte':'All markets',stocks:de?'Aktien':'Stocks',crypto:de?'Kryptowährungen':'Cryptocurrency',forex:de?'Forex':'Forex',indices:de?'Indizes':'Indices',commodities:de?'Rohstoffe':'Commodities'}; $('profil-info-market').textContent=markets[saved.favoriteMarket||'all']||markets.all; $('profil-info-email').textContent=de?'E-Mail':'Email'; $('profil-email').textContent=userEmail||'—';
+    $('profil-info-titel').textContent=de?'Über dich':'About you'; $('profil-info-erfahrung').textContent=de?'Trading-Erfahrung':'Trading experience'; $('profil-info-level').textContent=levels[saved.level]||levels.anfaenger; $('profil-info-avatar').textContent=de?'Avatar':'Avatar'; $('profil-info-avatar-name').textContent=avatarNames[Math.max(0,Math.min(5,(parseInt(String(saved.avatar||'avatar1').replace('avatar',''),10)||1)-1))]; $('profil-info-market-label').textContent=de?'Interessiert an':'Interested in'; const markets={all:de?'Alle Märkte':'All markets',stocks:de?'Aktien':'Stocks',crypto:de?'Kryptowährungen':'Cryptocurrency',forex:de?'Forex':'Forex',indices:de?'Indizes':'Indices',commodities:de?'Rohstoffe':'Commodities'}; $('profil-info-market').textContent=markets[saved.favoriteMarket||'all']||markets.all; $('profil-info-email').textContent=de?'E-Mail':'Email'; $('profil-email').textContent=userEmail||'—';
     $('profil-hinweis').textContent=de?'Dein Profil und dein Lernfortschritt werden mit deinem Konto synchronisiert.':'Your profile and learning progress sync with your account across devices.';
     $('profil-zur-lektion').textContent=de?'Lernbereich ansehen':'View learning area'; $('profil-bearbeiten').textContent=de?'Profil bearbeiten':'Edit profile';
   }
@@ -1468,7 +1471,6 @@
       row(de?'Design':'Appearance',de?'Helles oder dunkles Design':'Light or dark appearance',`<select id="pref-theme"><option value="light" ${v.theme==='light'?'selected':''}>${de?'Hell':'Light'}</option><option value="dark" ${v.theme==='dark'?'selected':''}>${de?'Dunkel':'Dark'}</option></select>`)+
       row(de?'Trading-Erfahrung':'Trading experience',de?'Nur für die Statistik':'For statistics only',`<select id="pref-level"><option value="anfaenger" ${v.level==='anfaenger'?'selected':''}>${de?'Anfänger':'Beginner'}</option><option value="beschaeftigt" ${v.level==='beschaeftigt'?'selected':''}>${de?'Schon damit beschäftigt':'Some experience'}</option><option value="pro" ${v.level==='pro'?'selected':''}>${de?'Fortgeschritten / Profi':'Advanced / Pro'}</option></select>`)+
       row(de?'Benutzername':'Username',de?'3–20 Zeichen':'3–20 characters',`<input id="pref-username" maxlength="20" minlength="3" value="${String(v.username||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}">`)+
-      row(de?'Über mich':'About me',de?'Kurzer Text, der in deinem Profil erscheint':'A short description shown on your profile',`<textarea id="pref-bio" maxlength="160" rows="3" placeholder="${de?'Ein paar Worte über dich …':'A few words about you …'}">${String(v.bio||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</textarea>`)+
       row(de?'Interessiert an':'Interested in',de?'Dein bevorzugter Markt':'Your preferred market',`<select id="pref-market">${avatarSelectOptions([{value:'all',de:'Alle Märkte',en:'All markets'},{value:'stocks',de:'Aktien',en:'Stocks'},{value:'crypto',de:'Kryptowährungen',en:'Cryptocurrency'},{value:'forex',de:'Forex',en:'Forex'},{value:'indices',de:'Indizes',en:'Indices'},{value:'commodities',de:'Rohstoffe',en:'Commodities'}],v.favoriteMarket||'all',de)}</select>`)+
       row(de?'Profilbild':'Profile picture',de?'Passe dein Avatar an – mit Pfeilen, Zufall und Farbauswahl.':'Customize your avatar with arrows, random and colors.',avatarMakerMarkup('pref',v,de));
     bindAvatarMaker($('settings-inhalt').querySelector('[data-avatar-maker="pref"]'),'pref',settingsDraft,de);
@@ -1485,7 +1487,7 @@
     if(username.length<3||username.length>20||!/^[\p{L}\p{N}_]+$/u.test(username)){
       $('settings-status').textContent=de?'Bitte einen Benutzernamen mit 3–20 Buchstaben, Zahlen oder Unterstrichen eingeben.':'Enter a username with 3–20 letters, numbers or underscores.'; $('pref-username').focus(); return;
     }
-    settingsDraft.language=$('pref-language').value; settingsDraft.theme=$('pref-theme').value; settingsDraft.level=$('pref-level').value; settingsDraft.username=username; settingsDraft.bio=($('pref-bio')?.value||'').trim().slice(0,160); settingsDraft.favoriteMarket=$('pref-market')?.value||'all';
+    settingsDraft.language=$('pref-language').value; settingsDraft.theme=$('pref-theme').value; settingsDraft.level=$('pref-level').value; settingsDraft.username=username; settingsDraft.favoriteMarket=$('pref-market')?.value||'all';
     const oldProfile=(()=>{try{return JSON.parse(localStorage.getItem(setupKey())||'{}')}catch(e){return {}}})();
     const nextProfile={...oldProfile,...settingsDraft,completed:true,updatedAt:new Date().toISOString()};
     try {
