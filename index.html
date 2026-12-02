@@ -245,20 +245,34 @@
   .seite p { color: var(--leise); font-size: 1.1rem; }
   .seite .knopf { display: inline-block; text-decoration: none; margin-top: 1rem; }
 
-  /* ---------- Coming soon / gesperrter Lernbereich ---------- */
-  .paket-coming { position:relative; overflow:hidden; }
-  .coming-inhalt { min-height:12rem; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:.7rem; }
-  .coming-schloss { width:3.1rem; height:3.1rem; display:grid; place-items:center; border:1px solid var(--linie-stark); border-radius:1rem; color:var(--gruen); background:rgba(95,190,115,.08); }
+  /* ---------- Hochwertiger Coming-soon-Bereich ---------- */
+  .paket-coming { position:relative; overflow:hidden; isolation:isolate; min-height:22rem; border-color:rgba(74,168,104,.34); background:linear-gradient(135deg, var(--flaeche) 0%, rgba(35,65,43,.34) 100%); }
+  .paket-coming::before { content:""; position:absolute; z-index:-1; inset:0; background:radial-gradient(ellipse at 82% 48%, rgba(74,168,104,.19), transparent 43%), linear-gradient(90deg, transparent 55%, rgba(74,168,104,.035)); pointer-events:none; }
+  .paket-coming::after { content:""; position:absolute; z-index:-1; width:17rem; height:17rem; right:-4rem; top:3rem; border:1px solid rgba(115,210,143,.12); border-radius:50%; box-shadow:0 0 0 2rem rgba(115,210,143,.025), 0 0 0 4rem rgba(115,210,143,.018); pointer-events:none; }
+  .coming-inhalt { min-height:15rem; display:grid; grid-template-columns:minmax(0,1fr) minmax(7rem,10rem); align-items:center; gap:1.25rem; position:relative; }
+  .coming-copy { display:flex; flex-direction:column; align-items:flex-start; gap:.75rem; }
+  .coming-schloss { width:3.2rem; height:3.2rem; display:grid; place-items:center; border:1px solid rgba(115,210,143,.32); border-radius:1.05rem; color:var(--gruen); background:rgba(74,168,104,.12); box-shadow:0 0 0 6px rgba(74,168,104,.045), 0 10px 28px rgba(0,0,0,.12); }
   .coming-schloss svg { width:1.65rem; height:1.65rem; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-  .coming-inhalt h3 { margin:.25rem 0 0; font-size:1.2rem; }
-  .coming-inhalt p { max-width:27rem; margin:0; color:var(--leise); line-height:1.65; }
-  .coming-page { max-width:44rem; min-height:52vh; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
+  .coming-inhalt h3 { margin:.15rem 0 0; font-size:clamp(1.45rem,2.4vw,1.9rem); line-height:1.12; letter-spacing:-.04em; }
+  .coming-inhalt p { max-width:27rem; margin:0; color:var(--leise); line-height:1.7; }
+  .coming-eyebrow { color:var(--gruen); font-size:.72rem; font-weight:750; letter-spacing:.14em; text-transform:uppercase; }
+  .coming-art { display:grid; place-items:center; min-height:10rem; position:relative; }
+  .coming-art-ring { position:absolute; width:9.5rem; aspect-ratio:1; border:1px solid rgba(115,210,143,.22); border-radius:50%; box-shadow:inset 0 0 35px rgba(74,168,104,.05),0 0 40px rgba(74,168,104,.06); }
+  .coming-art-ring::before,.coming-art-ring::after { content:""; position:absolute; inset:1rem; border:1px dashed rgba(115,210,143,.2); border-radius:50%; }
+  .coming-art-ring::after { inset:2rem; border-style:solid; opacity:.65; }
+  .coming-art .coming-schloss { width:5.25rem; height:5.25rem; border-radius:1.55rem; z-index:1; background:linear-gradient(145deg,rgba(74,168,104,.24),rgba(74,168,104,.08)); box-shadow:0 14px 40px rgba(0,0,0,.24),0 0 45px rgba(74,168,104,.13); }
+  .coming-art .coming-schloss svg { width:2.4rem; height:2.4rem; }
+  .coming-page { position:relative; overflow:hidden; max-width:unset; min-height:68vh; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:clamp(2rem,7vw,5rem); border:1px solid var(--linie); border-radius:1.5rem; background:radial-gradient(ellipse at 82% 40%,rgba(74,168,104,.15),transparent 42%),var(--flaeche); }
+  .coming-page::after { content:""; position:absolute; right:-3rem; top:50%; transform:translateY(-50%); width:min(42vw,24rem); aspect-ratio:1; border:1px solid rgba(115,210,143,.12); border-radius:50%; box-shadow:0 0 0 2rem rgba(115,210,143,.025),0 0 0 4rem rgba(115,210,143,.018); pointer-events:none; }
   .coming-schloss.gross { width:4.5rem; height:4.5rem; border-radius:1.35rem; margin-bottom:1.4rem; }
   .coming-schloss.gross svg { width:2.25rem; height:2.25rem; }
-  .coming-page h1 { margin:.25rem 0 .75rem; }
-  .coming-page > p:not(.about-kicker) { max-width:35rem; line-height:1.75; }
+  .coming-page h1 { margin:.25rem 0 .75rem; max-width:12ch; position:relative; z-index:1; }
+  .coming-page > p:not(.about-kicker) { max-width:35rem; line-height:1.8; position:relative; z-index:1; }
   .coming-badge { margin-top:.5rem; }
-  body[data-theme="light"] .coming-schloss { background:rgba(48,130,67,.07); }
+  body[data-theme="light"] .paket-coming { background:linear-gradient(135deg,#fff 0%,rgba(225,244,229,.92) 100%); border-color:rgba(48,130,67,.28); }
+  body[data-theme="light"] .paket-coming::before { background:radial-gradient(ellipse at 82% 48%,rgba(48,130,67,.13),transparent 43%); }
+  body[data-theme="light"] .coming-schloss { background:rgba(48,130,67,.08); }
+  @media(max-width:600px) { .coming-inhalt { grid-template-columns:1fr; gap:1.4rem; } .coming-art { position:absolute; right:-1.6rem; bottom:-1.6rem; opacity:.28; transform:scale(.8); pointer-events:none; } .coming-copy { max-width:24rem; z-index:2; } .paket-coming { min-height:20rem; } .coming-page::after { opacity:.4; right:-8rem; } }
 
   /* ---------- Lektion ---------- */
   .lektion-box { padding: 3rem 0 4rem; max-width: 40rem; }
@@ -840,7 +854,10 @@
         <div class="angebot">
           <div class="paket paket-coming">
             <div class="premium-kopf"><span class="etikett" data-i18n="off_free"></span><span class="premium-status"><svg class="premium-schloss" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/></svg><span data-i18n="prem_soon"></span></span></div>
-            <div class="coming-inhalt"><div class="coming-schloss" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1" fill="currentColor" stroke="none"/></svg></div><h3 data-i18n="coming_title">In Vorbereitung</h3><p data-i18n="coming_text">Die Lerninhalte werden gerade vorbereitet. Schau bald wieder vorbei.</p></div>
+            <div class="coming-inhalt">
+              <div class="coming-copy"><span class="coming-eyebrow" data-i18n="coming_label">TRADOLEARN · DEMNÄCHST</span><h3 data-i18n="coming_title">Dein Lernbereich entsteht.</h3><p data-i18n="coming_text">Die Lerninhalte werden gerade vorbereitet. Schau bald wieder vorbei.</p></div>
+              <div class="coming-art" aria-hidden="true"><span class="coming-art-ring"></span><div class="coming-schloss"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1" fill="currentColor" stroke="none"/></svg></div></div>
+            </div>
           </div>
           <div class="paket premium">
             <div class="premium-kopf">
