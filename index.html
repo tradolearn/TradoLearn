@@ -245,6 +245,21 @@
   .seite p { color: var(--leise); font-size: 1.1rem; }
   .seite .knopf { display: inline-block; text-decoration: none; margin-top: 1rem; }
 
+  /* ---------- Coming soon / gesperrter Lernbereich ---------- */
+  .paket-coming { position:relative; overflow:hidden; }
+  .coming-inhalt { min-height:12rem; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:.7rem; }
+  .coming-schloss { width:3.1rem; height:3.1rem; display:grid; place-items:center; border:1px solid var(--linie-stark); border-radius:1rem; color:var(--gruen); background:rgba(95,190,115,.08); }
+  .coming-schloss svg { width:1.65rem; height:1.65rem; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .coming-inhalt h3 { margin:.25rem 0 0; font-size:1.2rem; }
+  .coming-inhalt p { max-width:27rem; margin:0; color:var(--leise); line-height:1.65; }
+  .coming-page { max-width:44rem; min-height:52vh; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
+  .coming-schloss.gross { width:4.5rem; height:4.5rem; border-radius:1.35rem; margin-bottom:1.4rem; }
+  .coming-schloss.gross svg { width:2.25rem; height:2.25rem; }
+  .coming-page h1 { margin:.25rem 0 .75rem; }
+  .coming-page > p:not(.about-kicker) { max-width:35rem; line-height:1.75; }
+  .coming-badge { margin-top:.5rem; }
+  body[data-theme="light"] .coming-schloss { background:rgba(48,130,67,.07); }
+
   /* ---------- Lektion ---------- */
   .lektion-box { padding: 3rem 0 4rem; max-width: 40rem; }
   .lektion-box h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
@@ -823,13 +838,9 @@
         <h2 data-i18n="off_titel"></h2>
         <p class="untertitel" data-i18n="off_sub"></p>
         <div class="angebot">
-          <div class="paket">
-            <span class="etikett" data-i18n="off_free"></span>
-            <ul>
-              <li data-i18n="off_f1"></li>
-              <li data-i18n="off_f2"></li>
-              <li data-i18n="off_f3"></li>
-            </ul>
+          <div class="paket paket-coming">
+            <div class="premium-kopf"><span class="etikett" data-i18n="off_free"></span><span class="premium-status"><svg class="premium-schloss" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/></svg><span data-i18n="prem_soon"></span></span></div>
+            <div class="coming-inhalt"><div class="coming-schloss" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1" fill="currentColor" stroke="none"/></svg></div><h3 data-i18n="coming_title">In Vorbereitung</h3><p data-i18n="coming_text">Die Lerninhalte werden gerade vorbereitet. Schau bald wieder vorbei.</p></div>
           </div>
           <div class="paket premium">
             <div class="premium-kopf">
@@ -934,11 +945,11 @@
         </div>
         <div class="profil-stats" aria-live="polite">
           <article class="profil-stat"><span class="profil-stat-icon">✦</span><small id="profil-stat-punkte-label">Punkte gesammelt</small><strong id="profil-stat-punkte">0</strong><span id="profil-stat-punkte-hinweis">Dein Lernfortschritt</span></article>
-          <article class="profil-stat"><span class="profil-stat-icon">✓</span><small id="profil-stat-level-label">Abgeschlossene Lektionen</small><strong id="profil-stat-level">0</strong><span id="profil-stat-level-hinweis">Schritt für Schritt</span></article>
+          <article class="profil-stat"><span class="profil-stat-icon">✓</span><small id="profil-stat-level-label">Lernbereich</small><strong id="profil-stat-level">Bald</strong><span id="profil-stat-level-hinweis">In Vorbereitung</span></article>
           <article class="profil-stat"><span class="profil-stat-icon">◷</span><small id="profil-stat-aktiv-label">Dabei seit</small><strong id="profil-stat-aktiv">Heute</strong><span id="profil-stat-aktiv-hinweis">Dein TradoLearn-Konto</span></article>
         </div>
         <div class="profil-karten">
-          <article class="profil-karte"><h2 id="profil-fortschritt-titel">Dein Lernfortschritt</h2><p id="profil-fortschritt-text">Jede abgeschlossene Lektion bringt dich weiter.</p><div class="profil-progress"><span id="profil-progress-bar"></span></div><small id="profil-progress-label">0 % des ersten Lernziels</small></article>
+          <article class="profil-karte"><h2 id="profil-fortschritt-titel">Dein Lernbereich</h2><p id="profil-fortschritt-text">Die Lerninhalte werden gerade vorbereitet.</p><div class="profil-progress"><span id="profil-progress-bar"></span></div><small id="profil-progress-label">Kommt bald</small></article>
           <article class="profil-karte"><h2 id="profil-info-titel">Über dich</h2><dl class="profil-details"><div><dt id="profil-info-erfahrung">Trading-Erfahrung</dt><dd id="profil-info-level">Anfänger</dd></div><div><dt id="profil-info-avatar">Avatar</dt><dd id="profil-info-avatar-name">Doktorhut & Pfeil</dd></div><div><dt id="profil-info-bio-label">Über mich</dt><dd id="profil-info-bio">Noch nichts eingetragen</dd></div><div><dt id="profil-info-market-label">Interessiert an</dt><dd id="profil-info-market">Alle Märkte</dd></div><div><dt id="profil-info-email">E-Mail</dt><dd id="profil-email">—</dd></div></dl></article>
         </div>
         <p class="profil-hinweis" id="profil-hinweis">Deine Lernstatistik wird für dieses Konto gespeichert.</p>
@@ -946,13 +957,8 @@
       </section>
     </div>
 
-    <!-- Lektion (nur eingeloggt) -->
-    <div class="huelle" id="seite-lektion" hidden>
-      <div class="lektion-box">
-        <h1 data-i18n="lek_titel"></h1>
-        <div id="lektion-inhalt"></div>
-      </div>
-    </div>
+    <!-- Lernbereich: aktuell noch gesperrt -->
+    <div class="huelle" id="seite-lektion" hidden><section class="seite coming-page"><div class="coming-schloss gross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1" fill="currentColor" stroke="none"/></svg></div><p class="about-kicker" data-i18n="coming_label">TRADOLEARN · DEMNÄCHST</p><h1 data-i18n="coming_title">In Vorbereitung</h1><p data-i18n="coming_text">Die Lerninhalte werden gerade vorbereitet. Schau bald wieder vorbei.</p><span class="premium-status coming-badge" data-i18n="prem_soon">Kommt bald</span><button class="knopf rand" id="coming-zurueck" type="button" data-i18n="coming_back">Zur Startseite</button></section></div>
   </main>
 
   <footer>
@@ -1039,9 +1045,9 @@
     de: {
       nav_about: 'Über uns', nav_support: 'Support', nav_lektion: 'Lektion',
       nav_anmelden: 'Anmelden', nav_abmelden: 'Abmelden',
-      nav_start: 'Kostenlos starten', nav_zur_lektion: 'Zur Lektion',
+      nav_start: 'Kostenlos starten', nav_zur_lektion: 'Demnächst',
       hero_1: 'Trading lernen.', hero_2: 'Ohne Risiko.',
-      hero_lead: 'TradoLearn bringt dir Trading Schritt für Schritt bei: mit kurzen Lektionen, Quizfragen und einem Simulator, in dem du mit Spielgeld übst. Du sammelst Punkte, steigst Level für Level auf und brauchst kein Vorwissen.',
+      hero_lead: 'Entdecke Trading, aktuelle Marktbewegungen und technische Analyse. Der interaktive Simulator lässt dich Kursverläufe mit virtuellem Geld ausprobieren – ganz ohne echtes Risiko.',
       hero_mehr: 'Das bieten wir',
       sim_intro: 'Willkommen im Simulator! Du übst hier mit 1.000 € Spielgeld, ganz ohne echtes Risiko.',
       sim_s1: '1) Wähle Stückzahl und Stop-Loss.', sim_s2: '2) Klicke auf „Kaufen“.',
@@ -1057,8 +1063,8 @@
       sim_stopped: 'Stop-Loss ausgelöst! Verkauft bei {p}. Ergebnis: {g}.',
       sim_verkauft: 'Verkauft bei {p}. Ergebnis: {g}.',
       sim_ende: 'Ende! Dein Endstand: {e}.',
-      off_titel: 'Das bieten wir', off_sub: 'Starte kostenlos. Mehr gibt es mit Premium.',
-      off_free: 'Kostenlos', off_prem: 'Premium', prem_soon: 'Kommt bald',
+      off_titel: 'Das bieten wir', off_sub: 'TradoLearn wächst gerade. Die Lernbereiche werden Schritt für Schritt vorbereitet.',
+      off_free: 'Kostenlos', off_prem: 'Premium', prem_soon: 'Kommt bald', coming_title: 'In Vorbereitung', coming_text: 'Die Lerninhalte werden gerade vorbereitet. Schau bald wieder vorbei.', coming_label: 'TRADOLEARN · DEMNÄCHST', coming_back: 'Zur Startseite',
       off_f1: 'Grundlagen-Level mit Lektionen und Quiz',
       off_f2: 'Trading-Simulator mit 1.000 € Spielgeld',
       off_f3: 'Punkte für jede richtige Antwort',
@@ -1088,7 +1094,7 @@
       err_limit: 'Zu viele Versuche. Warte kurz und probiere es noch einmal.',
       err_sonst: 'Das hat nicht geklappt: {m}',
       ok_bestaetigen: 'Fast geschafft! Bestätige den Link in deiner E-Mail und melde dich dann an.',
-      lek_titel: 'Level 1: Was ist eine Aktie?',
+      lek_titel: 'Demnächst verfügbar',
       lek_start: 'Aufgaben starten', lek_frage: 'Frage {n} von {m}', lek_weiter: 'Weiter', lek_ergebnis: 'Ergebnis ansehen',
       lek_richtig: 'Richtig! +{p} Punkte', lek_falsch: 'Nicht ganz. Die richtige Antwort ist grün markiert.',
       lek_fertig: 'Level 1 geschafft!', lek_verdient: 'Du hast verdient:', lek_punkte: '{p} Punkte',
@@ -1097,9 +1103,9 @@
     en: {
       nav_about: 'About us', nav_support: 'Support', nav_lektion: 'Lesson',
       nav_anmelden: 'Sign in', nav_abmelden: 'Sign out',
-      nav_start: 'Start for free', nav_zur_lektion: 'Go to lesson',
+      nav_start: 'Start for free', nav_zur_lektion: 'Coming soon',
       hero_1: 'Learn trading.', hero_2: 'Without the risk.',
-      hero_lead: 'TradoLearn teaches you trading step by step with short lessons, quizzes and a simulator where you practice with play money. Earn points, move up level by level, and no prior knowledge is needed.',
+      hero_lead: 'Explore trading, current market movements and technical analysis. The interactive simulator lets you experiment with price movements using virtual money — without real risk.',
       hero_mehr: 'What we offer',
       sim_intro: 'Welcome to the simulator! You practice here with €1,000 of play money, with no real risk.',
       sim_s1: '1) Pick the number of shares and stop-loss.', sim_s2: '2) Click "Buy".',
@@ -1115,8 +1121,8 @@
       sim_stopped: 'Stop-loss triggered! Sold at {p}. Result: {g}.',
       sim_verkauft: 'Sold at {p}. Result: {g}.',
       sim_ende: 'Done! Your final balance: {e}.',
-      off_titel: 'What we offer', off_sub: 'Start for free. There is more with Premium.',
-      off_free: 'Free', off_prem: 'Premium', prem_soon: 'Coming soon',
+      off_titel: 'What we offer', off_sub: 'TradoLearn is taking shape. Learning areas are being prepared step by step.',
+      off_free: 'Free', off_prem: 'Premium', prem_soon: 'Coming soon', coming_title: 'In the works', coming_text: 'The learning content is being prepared. Check back soon.', coming_label: 'TRADOLEARN · COMING SOON', coming_back: 'Back to home',
       off_f1: 'Beginner levels with lessons and quizzes',
       off_f2: 'Trading simulator with €1,000 play money',
       off_f3: 'Points for every correct answer',
@@ -1146,7 +1152,7 @@
       err_limit: 'Too many attempts. Wait a moment and try again.',
       err_sonst: 'That did not work: {m}',
       ok_bestaetigen: 'Almost there! Confirm the link in your email, then sign in.',
-      lek_titel: 'Level 1: What is a stock?',
+      lek_titel: 'Coming soon',
       lek_start: 'Start the questions', lek_frage: 'Question {n} of {m}', lek_weiter: 'Next', lek_ergebnis: 'See result',
       lek_richtig: 'Correct! +{p} points', lek_falsch: 'Not quite. The right answer is marked green.',
       lek_fertig: 'Level 1 complete!', lek_verdient: 'You earned:', lek_punkte: '{p} points',
@@ -1173,7 +1179,6 @@
     if (typeof applyTheme === 'function') applyTheme(document.body.dataset.theme || 'dark');
     modus(registrieren);
     simAnzeige(); simMeldungText('');
-    if (aktuelleSeite === 'lektion') starteLektion();
     if (aktuelleSeite === 'profil' && typeof profilRendern === 'function') profilRendern();
     const settingsDialog=$('settings-fenster');
     if (settingsDialog?.open && typeof settingsRender === 'function') settingsRender();
@@ -1204,7 +1209,6 @@
       if (a.dataset.seite === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     if (name === 'home') simZeichne();
-    if (name === 'lektion') starteLektion();
     if (name === 'profil') profilRendern();
     window.scrollTo(0, 0);
   }
@@ -1314,19 +1318,20 @@
     $('profil-level').textContent=levels[saved.level]||levels.anfaenger;
     const created=stats.createdAt||saved.updatedAt||'';
     $('profil-seit').textContent=de?'Dein persönlicher Lernbereich':'Your personal learning space';
-    $('profil-stat-punkte-label').textContent=de?'Punkte gesammelt':'Points earned'; $('profil-stat-punkte').textContent=String(Number(stats.points)||0); $('profil-stat-punkte-hinweis').textContent=de?'Aus abgeschlossenen Quizfragen':'From completed quiz questions';
-    $('profil-stat-level-label').textContent=de?'Abgeschlossene Lektionen':'Lessons completed'; $('profil-stat-level').textContent=String(Number(stats.lessonsCompleted)||0); $('profil-stat-level-hinweis').textContent=de?'Dein Lernfortschritt':'Your learning progress';
+    $('profil-stat-punkte-label').textContent=de?'Punkte gesammelt':'Points earned'; $('profil-stat-punkte').textContent=String(Number(stats.points)||0); $('profil-stat-punkte-hinweis').textContent=de?'Weitere Funktionen folgen':'More features coming soon';
+    $('profil-stat-level-label').textContent=de?'Lernbereich':'Learning area'; $('profil-stat-level').textContent=de?'Bald':'Soon'; $('profil-stat-level-hinweis').textContent=de?'In Vorbereitung':'Coming soon';
     $('profil-stat-aktiv-label').textContent=de?'Erste Aktivität':'First activity';
     let joined=de?'Heute':'Today'; if(created){const d=new Date(created); if(!Number.isNaN(d.getTime()))joined=new Intl.DateTimeFormat(de?'de-DE':'en-GB',{day:'2-digit',month:'short',year:'numeric'}).format(d);}
-    $('profil-stat-aktiv').textContent=joined; $('profil-stat-aktiv-hinweis').textContent=de?'Erste abgeschlossene Lektion':'First completed lesson';
-    $('profil-fortschritt-titel').textContent=de?'Dein Lernfortschritt':'Your learning progress'; $('profil-fortschritt-text').textContent=de?'Schließe Quizfragen und Lektionen ab, um hier deinen Fortschritt zu sehen.':'Complete quiz questions and lessons to track your progress here.';
-    const pct=Math.min(100,Math.round((Number(stats.lessonsCompleted)||0)/5*100)); $('profil-progress-bar').style.width=pct+'%'; $('profil-progress-label').textContent=de?`${pct} % des ersten Lernziels`:`${pct}% of your first learning goal`;
+    $('profil-stat-aktiv').textContent=joined; $('profil-stat-aktiv-hinweis').textContent=de?'Dein TradoLearn-Konto':'Your TradoLearn account';
+    $('profil-fortschritt-titel').textContent=de?'Dein Lernbereich':'Your learning area'; $('profil-fortschritt-text').textContent=de?'Die Lerninhalte werden gerade vorbereitet.':'The learning content is being prepared.';
+    const pct=0; $('profil-progress-bar').style.width='0%'; $('profil-progress-label').textContent=de?'Kommt bald':'Coming soon';
     $('profil-info-titel').textContent=de?'Über dich':'About you'; $('profil-info-erfahrung').textContent=de?'Trading-Erfahrung':'Trading experience'; $('profil-info-level').textContent=levels[saved.level]||levels.anfaenger; $('profil-info-avatar').textContent=de?'Avatar':'Avatar'; $('profil-info-avatar-name').textContent=avatarNames[Math.max(0,Math.min(5,(parseInt(String(saved.avatar||'avatar1').replace('avatar',''),10)||1)-1))]; $('profil-info-bio-label').textContent=de?'Über mich':'About me'; $('profil-info-bio').textContent=String(saved.bio||'').trim()||(de?'Noch nichts eingetragen':'Nothing added yet'); $('profil-info-market-label').textContent=de?'Interessiert an':'Interested in'; const markets={all:de?'Alle Märkte':'All markets',stocks:de?'Aktien':'Stocks',crypto:de?'Kryptowährungen':'Cryptocurrency',forex:de?'Forex':'Forex',indices:de?'Indizes':'Indices',commodities:de?'Rohstoffe':'Commodities'}; $('profil-info-market').textContent=markets[saved.favoriteMarket||'all']||markets.all; $('profil-info-email').textContent=de?'E-Mail':'Email'; $('profil-email').textContent=userEmail||'—';
     $('profil-hinweis').textContent=de?'Dein Profil und dein Lernfortschritt werden mit deinem Konto synchronisiert.':'Your profile and learning progress sync with your account across devices.';
-    $('profil-zur-lektion').textContent=de?'Weiterlernen':'Continue learning'; $('profil-bearbeiten').textContent=de?'Profil bearbeiten':'Edit profile';
+    $('profil-zur-lektion').textContent=de?'Lernbereich ansehen':'View learning area'; $('profil-bearbeiten').textContent=de?'Profil bearbeiten':'Edit profile';
   }
   $('profil-bearbeiten').addEventListener('click',()=>settingsOpen());
   $('profil-zur-lektion').addEventListener('click',()=>location.hash='#lektion');
+  $('coming-zurueck').addEventListener('click',()=>location.hash='#home');
 
   let setupUserId = null;
   let setupStep = 0;
