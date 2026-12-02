@@ -1368,6 +1368,30 @@
     { title:{de:'Such dir ein Profilbild aus',en:'Choose a profile picture'}, desc:{de:'Wähle eines der zehn Trading-Icons und passe Form und Hintergrundfarbe an.',en:'Choose one of the ten trading icons and customize its shape and background color.'}, type:'avatar' }
   ];
   const setupText = (de,en) => lang === 'de' ? de : en;
+  // Einheitliche Namensprüfung für Einrichtung und Einstellungen.
+  // Die serverseitige Supabase-Prüfung wird zusätzlich über den SQL-Trigger eingerichtet.
+  function usernameNormalisieren(value){
+    return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+      .replace(/[013457@$]/g,ch=>({'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','@':'a','$':'s'}[ch]||ch))
+      .replace(/[^a-z0-9]/g,'');
+  }
+  const gesperrteNamen = /^(admin|administrator|moderator|mod|support|help|tradolearn|teamtradolearn|officialtradolearn|staff|security|system|root|owner|verified)[0-9]*$/;
+  const gesperrteBegriffe = [
+    'arschloch','arsch','scheisse','scheiss','fick','ficker','gefickt','hurensohn','hure','nutte','fotze','wichser','schlampe','schwuchtel',
+    'heilhitler','hitler','nazi','nazis','neonazi','nigger','negro','faggot','kike','spic','chink','retard',
+    'fuck','fucker','fucking','motherfucker','shit','bullshit','bitch','bastard','asshole','dickhead','cunt','whore','slut','rape','rapist','pedo','pedophile','paedophile','porn','xxx'
+  ];
+  function usernamePruefen(value, de=lang==='de'){
+    const username=String(value||'').trim();
+    if(username.length<3||username.length>20||!/^[\p{L}\p{N}_]+$/u.test(username))
+      return de?'Bitte 3–20 Zeichen verwenden (Buchstaben, Zahlen, Unterstriche).':'Use 3–20 characters (letters, numbers, underscores).';
+    const normal=usernameNormalisieren(username);
+    if(gesperrteNamen.test(normal))
+      return de?'Dieser Benutzername ist reserviert. Bitte wähle einen anderen Namen.':'This username is reserved. Please choose another one.';
+    if(gesperrteBegriffe.some(word=>normal.includes(word)))
+      return de?'Dieser Benutzername enthält einen gesperrten Begriff. Bitte wähle einen anderen Namen.':'This username contains a blocked term. Please choose another one.';
+    return '';
+  }
   function setupKey(){ return 'tradolearn-setup-' + (setupUserId || 'guest'); }
   function applyTheme(theme){
     const active = theme === 'light' ? 'light' : 'dark';
@@ -1484,9 +1508,8 @@
   async function settingsSave(){
     const de=lang==='de';
     const username=$('pref-username').value.trim();
-    if(username.length<3||username.length>20||!/^[\p{L}\p{N}_]+$/u.test(username)){
-      $('settings-status').textContent=de?'Bitte einen Benutzernamen mit 3–20 Buchstaben, Zahlen oder Unterstrichen eingeben.':'Enter a username with 3–20 letters, numbers or underscores.'; $('pref-username').focus(); return;
-    }
+    const usernameProblem=usernamePruefen(username,de);
+    if(usernameProblem){ $('settings-status').textContent=usernameProblem; $('pref-username').focus(); return; }
     settingsDraft.language=$('pref-language').value; settingsDraft.theme=$('pref-theme').value; settingsDraft.level=$('pref-level').value; settingsDraft.username=username; settingsDraft.favoriteMarket=$('pref-market')?.value||'all';
     const oldProfile=(()=>{try{return JSON.parse(localStorage.getItem(setupKey())||'{}')}catch(e){return {}}})();
     const nextProfile={...oldProfile,...settingsDraft,completed:true,updatedAt:new Date().toISOString()};
@@ -1567,9 +1590,10 @@
   }
   async function setupSave(){
     const username=(setupValues.username||'').trim();
-    if(!setupResetMode && (username.length<3 || username.length>20 || !/^[\p{L}\p{N}_]+$/u.test(username))){
+    const usernameProblem=usernamePruefen(username,lang==='de');
+    if(!setupResetMode && usernameProblem){
       setupStep=4; setupRender();
-      const input=$('setup-username'); if(input){input.setCustomValidity(setupText('Bitte 3–20 Zeichen verwenden (Buchstaben, Zahlen, Unterstriche).','Use 3–20 characters (letters, numbers, underscores).'));input.reportValidity();input.focus();}
+      const input=$('setup-username'); if(input){input.setCustomValidity(usernamePruefen(username,lang==='de'));input.reportValidity();input.focus();}
       return;
     }
     if(!setupResetMode) setupValues.username=username;
@@ -1598,8 +1622,9 @@
     }
     if(step.type==='username'){
       const input=$('setup-username'); const value=(input?.value||'').trim();
-      if(value.length<3||value.length>20||!/^[\p{L}\p{N}_]+$/u.test(value)){
-        if(input){input.setCustomValidity(setupText('Bitte 3–20 Zeichen verwenden (Buchstaben, Zahlen, Unterstriche).','Use 3–20 characters (letters, numbers, underscores).'));input.reportValidity();input.focus();}
+      const usernameProblem=usernamePruefen(value,lang==='de');
+      if(usernameProblem){
+        if(input){input.setCustomValidity(usernameProblem);input.reportValidity();input.focus();}
         return;
       }
       setupValues.username=value;
