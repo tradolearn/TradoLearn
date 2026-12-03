@@ -808,6 +808,57 @@
     .raster::before { animation: none !important; opacity: .4; }
   }
 
+  /* Social-Icons: feste Größe, identische Ausrichtung und exakt mittig */
+  .weiterlernen {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .weiterlernen .sozial {
+    display: flex;
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+    justify-content: center;
+    align-items: center;
+    flex-flow: row wrap;
+    gap: .75rem;
+  }
+  .weiterlernen .sozial > a {
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 3.25rem;
+    width: 3.25rem;
+    min-width: 3.25rem;
+    height: 3.25rem;
+    padding: 0;
+    margin: 0;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .weiterlernen .social-icon {
+    display: flex;
+    flex: 0 0 1.35rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+  }
+  .weiterlernen .social-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: auto;
+  }
+  @media (max-width: 420px) {
+    .weiterlernen .sozial { gap: .6rem; }
+    .weiterlernen .sozial > a { flex-basis: 3rem; width: 3rem; min-width: 3rem; height: 3rem; }
+  }
+
 </style>
 </head>
 <body data-theme="dark">
@@ -1063,7 +1114,7 @@
   );
 
   /* Hier später deine echten Links eintragen (leer = Link noch inaktiv) */
-  const LINKS = { instagram: 'https://www.instagram.com/trado_learn/', youtube: 'https://www.youtube.com/channel/UClBHgauZsPun2k3WIIir7tQ', tiktok: 'https://www.tiktok.com/@tradolearn', discord: 'https://discord.gg/T98rqhxjDX' };
+  const LINKS = { instagram: 'https://www.instagram.com/trado_learn/', youtube: 'https://www.youtube.com/@TradoLearn', tiktok: 'https://www.tiktok.com/@tradolearn', discord: 'https://discord.gg/T98rqhxjDX' };
 
   const $ = (id) => document.getElementById(id);
 
