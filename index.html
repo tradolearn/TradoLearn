@@ -1397,9 +1397,17 @@
   }
   const gesperrteNamen = /^(admin|administrator|moderator|mod|support|help|tradolearn|teamtradolearn|officialtradolearn|staff|security|system|root|owner|verified)[0-9]*$/;
   const gesperrteBegriffe = [
-    'arschloch','arsch','scheisse','scheiss','fick','ficker','gefickt','hurensohn','hure','nutte','fotze','wichser','schlampe','schwuchtel',
-    'heilhitler','hitler','nazi','nazis','neonazi','nigger','negro','faggot','kike','spic','chink','retard',
-    'fuck','fucker','fucking','motherfucker','shit','bullshit','bitch','bastard','asshole','dickhead','cunt','whore','slut','rape','rapist','pedo','pedophile','paedophile','porn','xxx'
+    // Deutsch: Beleidigungen, vulgäre/sexuelle Begriffe und sexualisierte Beschimpfungen
+    'arschloch','arsch','scheisse','scheiss','scheiße','fick','ficker','gefickt','ficken','geficke',
+    'hurensohn','hurenkind','hure','nutte','fotze','wichser','schlampe','schwuchtel','schwanz','pimmel',
+    'penis','vagina','vulva','hoden','eier','muschi','titten','milchbubi','bastard','missgeburt',
+    // Hass, extremistische Bezüge und diskriminierende Beschimpfungen
+    'heilhitler','hitler','nazis','neonazi','nazi','nigger','negro','faggot','kike','spic','chink','retard',
+    'jude','juden','judensau','judenschwein','judendreck','judenpack','judenfeind','judenhasser','antisemit','antisemitisch',
+    'zigeunerpack','kanake','kanaken','auslaenderpack','ausländerpack',
+    // Englisch: profanity, sexual abuse terms, slurs and pornographic terms
+    'fuck','fucker','fucking','motherfucker','shit','bullshit','bitch','asshole','dickhead','cunt','whore','slut',
+    'rape','rapist','pedo','pedophile','paedophile','porn','porno','xxx'
   ];
   function usernamePruefen(value, de=lang==='de'){
     const username=String(value||'').trim();
