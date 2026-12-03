@@ -60,6 +60,15 @@
 
   .huelle { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; position: relative; z-index: 1; }
 
+  /* ---------- Geschützter Admin-Zugang ---------- */
+  .admin-zugang { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: .45rem; padding: .48rem .78rem; border: 1px solid var(--linie); border-radius: .45rem; background: var(--flaeche, rgba(255,255,255,.035)); color: var(--leise); font-size: .82rem; font-weight: 700; cursor: pointer; }
+  .admin-zugang:hover { color: var(--text); border-color: var(--gruen); }
+  .admin-zugang svg { width: 1rem; height: 1rem; }
+  .admin-panel { max-width: 46rem; margin: 0 auto; }
+  .admin-panel-card { margin-top: 1.5rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--linie); border-radius: .8rem; background: var(--oberflaeche, rgba(255,255,255,.025)); }
+  .admin-panel-card h2 { margin-top: 0; }
+  .admin-label { display: inline-flex; align-items: center; gap: .4rem; color: var(--gruen); font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+
   /* ---------- Navigation ---------- */
   .nav {
     position: sticky; top: 0; z-index: 10;
@@ -974,7 +983,9 @@
     </div>
 
     <!-- Lernbereich: aktuell noch gesperrt -->
-    <div class="huelle" id="seite-lektion" hidden><section class="seite coming-page"><div class="coming-schloss gross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1" fill="currentColor" stroke="none"/></svg></div><p class="about-kicker" data-i18n="coming_label">TRADOLEARN · DEMNÄCHST</p><h1 data-i18n="coming_title">In Vorbereitung</h1><p data-i18n="coming_text">Die Lerninhalte werden gerade vorbereitet. Schau bald wieder vorbei.</p><span class="premium-status coming-badge" data-i18n="prem_soon">Kommt bald</span><button class="knopf rand" id="coming-zurueck" type="button" data-i18n="coming_back">Zur Startseite</button></section></div>
+    <div class="huelle" id="seite-lektion" hidden><section class="seite coming-page"><div class="coming-schloss gross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1" fill="currentColor" stroke="none"/></svg></div><p class="about-kicker" data-i18n="coming_label">TRADOLEARN · DEMNÄCHST</p><h1 data-i18n="coming_title">In Vorbereitung</h1><p data-i18n="coming_text">Die Lerninhalte werden gerade vorbereitet. Schau bald wieder vorbei.</p><span class="premium-status coming-badge" data-i18n="prem_soon">Kommt bald</span><button class="knopf rand" id="coming-zurueck" type="button" data-i18n="coming_back">Zur Startseite</button><button class="admin-zugang" id="admin-zugang" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-3 7.5-7 10-4-2.5-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="admin_access">Lektionen verwalten</span></button></section></div>
+
+    <div class="huelle" id="seite-admin" hidden><section class="seite admin-panel"><span class="admin-label" data-i18n="admin_badge">Admin · Nur für dich</span><h1 data-i18n="admin_title">Adminbereich</h1><p data-i18n="admin_intro">Hier kannst du später die Lerninhalte von TradoLearn verwalten.</p><div class="admin-panel-card"><div class="coming-schloss" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg></div><h2 data-i18n="admin_empty_title">Noch keine Lektionen vorhanden</h2><p data-i18n="admin_empty_text">Es wurden noch keine Lektionen angelegt. Der Bereich ist vorbereitet; vorhandene Lektionen werden hier erscheinen, sobald du sie später hinzufügst.</p></div><button class="knopf rand" id="admin-zurueck" type="button" data-i18n="admin_back">Zurück zum Lernbereich</button></section></div>
   </main>
 
   <footer>
@@ -1060,6 +1071,7 @@
   const T = {
     de: {
       nav_about: 'Über uns', nav_support: 'Support', nav_lektion: 'Lernbereich', paper_trading: 'SIMULATION',
+      admin_access: 'Lektionen verwalten', admin_title: 'Adminbereich', admin_intro: 'Hier kannst du später die Lerninhalte von TradoLearn verwalten.', admin_empty_title: 'Noch keine Lektionen vorhanden', admin_empty_text: 'Es wurden noch keine Lektionen angelegt. Der Bereich ist vorbereitet; vorhandene Lektionen werden hier erscheinen, sobald du sie später hinzufügst.', admin_back: 'Zurück zum Lernbereich', admin_badge: 'Admin · Nur für dich',
       nav_anmelden: 'Anmelden', nav_abmelden: 'Abmelden',
       nav_start: 'Kostenlos starten', nav_zur_lektion: 'Demnächst',
       hero_1: 'Trading lernen.', hero_2: 'Ohne Risiko.',
@@ -1118,6 +1130,7 @@
     },
     en: {
       nav_about: 'About us', nav_support: 'Support', nav_lektion: 'Learning area', paper_trading: 'PAPER TRADING',
+      admin_access: 'Manage lessons', admin_title: 'Admin area', admin_intro: 'This is where you will be able to manage TradoLearn learning content.', admin_empty_title: 'No lessons yet', admin_empty_text: 'No lessons have been created yet. This area is ready; lessons will appear here once you add them in the future.', admin_back: 'Back to learning area', admin_badge: 'Admin · Private access',
       nav_anmelden: 'Sign in', nav_abmelden: 'Sign out',
       nav_start: 'Start for free', nav_zur_lektion: 'Coming soon',
       hero_1: 'Learn trading.', hero_2: 'Without the risk.',
@@ -1214,17 +1227,19 @@
   /* ======================= Seiten ======================= */
   let aktuelleSeite = 'home';
   let eingeloggt = false;
+  let istAdmin = false;
   let bereit = false;
 
   function route() {
     let name = (location.hash || '#home').slice(1);
-    if (!['home', 'about', 'support', 'lektion', 'profil'].includes(name)) name = 'home';
-    if ((name === 'lektion' || name === 'profil') && !eingeloggt) {
+    if (!['home', 'about', 'support', 'lektion', 'profil', 'admin'].includes(name)) name = 'home';
+    if ((name === 'lektion' || name === 'profil' || name === 'admin') && !eingeloggt) {
       name = 'home';
       if (bereit) history.replaceState(null, '', '#home');
     }
+    if (name === 'admin' && !istAdmin) { name = 'lektion'; if (bereit) history.replaceState(null, '', '#lektion'); }
     aktuelleSeite = name;
-    ['home', 'about', 'support', 'lektion', 'profil'].forEach(n => { $('seite-' + n).hidden = n !== name; });
+    ['home', 'about', 'support', 'lektion', 'profil', 'admin'].forEach(n => { if ($('seite-' + n)) $('seite-' + n).hidden = n !== name; });
     document.querySelectorAll('.links a').forEach(a => {
       if (a.dataset.seite === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -1275,7 +1290,10 @@
   function aktualisiere(session) {
     window.__tradolearnSessionEmail = session?.user?.email || '';
     eingeloggt = !!session;
+    // Ausschließlich app_metadata wird als Rollenquelle verwendet; user_metadata ist vom Nutzer selbst änderbar.
+    istAdmin = session?.user?.app_metadata?.role === 'admin';
     $('nav-lektion').hidden = !eingeloggt;
+    $('admin-zugang').hidden = !eingeloggt || !istAdmin;
     $('nav-profil').hidden = !eingeloggt;
     renderNavAvatar();
     $('nav-einstellungen').hidden = !eingeloggt;
@@ -1351,6 +1369,8 @@
   }
   $('profil-bearbeiten').addEventListener('click',()=>settingsOpen());
   $('profil-zur-lektion').addEventListener('click',()=>location.hash='#lektion');
+  $('admin-zugang').addEventListener('click',()=>{ if(istAdmin) location.hash='#admin'; });
+  $('admin-zurueck').addEventListener('click',()=>location.hash='#lektion');
   $('coming-zurueck').addEventListener('click',()=>location.hash='#home');
 
   let setupUserId = null;
