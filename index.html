@@ -447,6 +447,21 @@
   @media(max-width:760px) { .aktionen { gap:.55rem; } .theme-toggle { width:2.4rem;height:2.4rem; } }
   @media(max-width:520px) { .setup-options { grid-template-columns:1fr; } .setup-avatar-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
+  /* Helles Theme: warme, cremefarbene Flächen, klarere Ebenen und Akzentlinien. */
+  body[data-theme="light"] { background:var(--bg); }
+  body[data-theme="light"] .karte,
+  body[data-theme="light"] .card,
+  body[data-theme="light"] .panel,
+  body[data-theme="light"] .settings-zeile,
+  body[data-theme="light"] .admin-panel-card,
+  body[data-theme="light"] .profil-hero { box-shadow: 0 8px 26px rgba(70,58,37,.045); border-color: color-mix(in srgb, var(--linie) 82%, var(--gruen) 18%); }
+  body[data-theme="light"] .links a[aria-current="page"],
+  body[data-theme="light"] .links a:hover { color:var(--gruen-dunkel); border-color:var(--gruen); }
+  body[data-theme="light"] .settings-zeile { background:linear-gradient(120deg,#fffefa,#f5f2e9); }
+  body[data-theme="light"] input, body[data-theme="light"] select, body[data-theme="light"] textarea { background:#fffefa; border-color:var(--linie-stark); }
+  body[data-theme="light"] :where(button,a,input,select,textarea,[role="button"]):focus-visible { outline:3px solid color-mix(in srgb,var(--gruen) 62%,white); outline-offset:3px; }
+  body[data-theme="light"] .raster::before { opacity:.62; }
+
   /* ---------- Benutzerprofil ---------- */
   .profil-seite { padding-top:2.5rem; padding-bottom:4rem; }
   .profil-hero { display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap; padding:1.5rem; margin:1.2rem 0 1.4rem; border:1px solid var(--linie); border-radius:1.1rem; background:linear-gradient(120deg,var(--flaeche),var(--flaeche-2)); }
@@ -734,14 +749,14 @@
   /* Helles Theme: warm, ruhig und mit denselben Markenregeln. */
   body[data-theme="light"] {
     color-scheme: light;
-    --bg: #f5f7f4;
-    --flaeche: #ffffff;
-    --flaeche-2: #edf2ed;
-    --flaeche-3: #e2ebe3;
-    --linie: #dce5dc;
-    --linie-stark: #c4d2c6;
+    --bg: #f7f5ef;
+    --flaeche: #fffefa;
+    --flaeche-2: #f0eee6;
+    --flaeche-3: #e7e4d9;
+    --linie: #e2ded2;
+    --linie-stark: #cfc8b8;
     --gruen: #287e58;
-    --gruen-dunkel: #236a4b;
+    --gruen-dunkel: #205e43;
     --gruen-soft: rgba(var(--accent-rgb),.08);
     --rot: #b94a51;
     --text: #1b2b21;
@@ -750,17 +765,17 @@
     --shadow-sm: 0 3px 12px rgba(30,58,37,.035);
     --shadow-md: 0 12px 34px rgba(30,58,37,.07);
   }
-  body[data-theme="light"] .nav { background: rgba(248,250,247,.96); box-shadow: 0 5px 22px rgba(30,58,37,.04); }
+  body[data-theme="light"] .nav { background: rgba(255,253,247,.96); box-shadow: 0 5px 22px rgba(64,51,29,.055); border-bottom-color: color-mix(in srgb, var(--linie) 70%, var(--gruen) 30%); }
   body[data-theme="light"] .raster::before { background-image: linear-gradient(rgba(var(--accent-rgb),.045) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--accent-rgb),.045) 1px, transparent 1px); }
-  body[data-theme="light"] .hero-visual { background: linear-gradient(145deg, #f0f5f0, #e8f0e9); }
+  body[data-theme="light"] .hero-visual { background: radial-gradient(ellipse at 75% 15%, color-mix(in srgb, var(--gruen) 11%, transparent), transparent 55%), linear-gradient(145deg, #fffefa, #f0eee6); border-color: color-mix(in srgb, var(--linie) 65%, var(--gruen) 35%); }
   body[data-theme="light"] .hero-mini-card { background: rgba(255,255,255,.94); }
   body[data-theme="light"] .hero-candle.up { --c: #278b5e; }
   body[data-theme="light"] .hero-candle.down { --c: #c44e55; }
-  body[data-theme="light"] .knopf { color: #fff; background: #287e58; }
-  body[data-theme="light"] .knopf:hover { background: #236a4b; }
+  body[data-theme="light"] .knopf { color: #fff; background: var(--gruen); }
+  body[data-theme="light"] .knopf:hover { background: var(--gruen-dunkel); }
   body[data-theme="light"] .knopf.rand { color: var(--text); background: transparent; border-color: var(--linie-stark); }
   body[data-theme="light"] .knopf.rand:hover { background: var(--flaeche-2); }
-  body[data-theme="light"] .paket.premium { background: linear-gradient(145deg, #fff, #f0f6f0); border-color: #cbdccc; }
+  body[data-theme="light"] .paket.premium { background: linear-gradient(145deg, #fffefa, color-mix(in srgb, var(--gruen) 7%, #f7f4eb)); border-color: color-mix(in srgb, var(--linie) 55%, var(--gruen) 45%); }
   body[data-theme="light"] .premium-status { color: #526456; border-color: #cbdccc; background: #f3f8f3; }
   body[data-theme="light"] .premium .premium-merkmal { color: #526456; }
   body[data-theme="light"] .sim { background: #fff; }
@@ -1342,7 +1357,7 @@
           frame.contentWindow.postMessage({type:'tradolearn-language',lang}, '*');
           frame.contentWindow.localStorage.setItem('tradolearn-accent', localStorage.getItem('tradolearn-accent') || 'green');
           const accentName=localStorage.getItem('tradolearn-accent')||'green';
-          const colors={green:{dark:'#4aa868',light:'#2f9251',rd:'74,168,104',rl:'47,146,81'},blue:{dark:'#5599ff',light:'#2764c5',rd:'85,153,255',rl:'39,100,197'},purple:{dark:'#b28aff',light:'#7846c8',rd:'178,138,255',rl:'120,70,200'}}; const c=colors[accentName]||colors.green; const light=document.body.dataset.theme==='light';
+          const colors={green:{dark:'#4aa868',light:'#2f9251',rd:'74,168,104',rl:'47,146,81'},blue:{dark:'#5599ff',light:'#2764c5',rd:'85,153,255',rl:'39,100,197'},purple:{dark:'#b28aff',light:'#7040b8',rd:'178,138,255',rl:'112,64,184'},orange:{dark:'#ffad66',light:'#b45309',rd:'255,173,102',rl:'180,83,9'},rose:{dark:'#ff83a8',light:'#be185d',rd:'255,131,168',rl:'190,24,93'},cyan:{dark:'#5bd6e8',light:'#087e96',rd:'91,214,232',rl:'8,126,150'},gold:{dark:'#f2ca65',light:'#936c08',rd:'242,202,101',rl:'147,108,8'},teal:{dark:'#54d5bf',light:'#0f766e',rd:'84,213,191',rl:'15,118,110'}}; const c=colors[accentName]||colors.green; const light=document.body.dataset.theme==='light';
           const doc=frame.contentDocument; doc.documentElement.style.setProperty('--g',light?c.light:c.dark); doc.documentElement.style.setProperty('--accent-rgb',light?c.rl:c.rd); doc.body.dataset.theme=light?'light':'dark';
         } catch(e) {}
       };
@@ -1425,7 +1440,7 @@
       localStorage.setItem(setupKey(),JSON.stringify({...setupDefaults,...cloud,completed:true}));
       if(cloud.language==='de'||cloud.language==='en') localStorage.setItem('tradolearn-lang',cloud.language);
       if(cloud.theme==='dark'||cloud.theme==='light') localStorage.setItem('tradolearn-theme',cloud.theme);
-      if(['green','blue','purple'].includes(cloud.accent)) { localStorage.setItem('tradolearn-accent',cloud.accent); applyAccent(cloud.accent); }
+      if(['green','blue','purple','orange','rose','cyan','gold','teal'].includes(cloud.accent)) { localStorage.setItem('tradolearn-accent',cloud.accent); applyAccent(cloud.accent); }
     } else {
       // Migriere alte Profile nur, wenn auf dem Konto noch keines gespeichert ist.
       let local=null; try{local=JSON.parse(localStorage.getItem(setupKey())||'null');}catch(e){}
@@ -1528,16 +1543,21 @@
   }
   function setupKey(){ return 'tradolearn-setup-' + (setupUserId || 'guest'); }
   function applyAccent(accent){
-    const name = ['blue','purple','green'].includes(accent) ? accent : 'green';
+    const name = ['green','blue','purple','orange','rose','cyan','gold','teal'].includes(accent) ? accent : 'green';
     const palettes = {
       green:{dark:'#4aa868',light:'#2f9251',rgbDark:'74,168,104',rgbLight:'47,146,81'},
       blue:{dark:'#5599ff',light:'#2764c5',rgbDark:'85,153,255',rgbLight:'39,100,197'},
-      purple:{dark:'#b28aff',light:'#7846c8',rgbDark:'178,138,255',rgbLight:'120,70,200'}
+      purple:{dark:'#b28aff',light:'#7040b8',rgbDark:'178,138,255',rgbLight:'112,64,184'},
+      orange:{dark:'#ffad66',light:'#b45309',rgbDark:'255,173,102',rgbLight:'180,83,9'},
+      rose:{dark:'#ff83a8',light:'#be185d',rgbDark:'255,131,168',rgbLight:'190,24,93'},
+      cyan:{dark:'#5bd6e8',light:'#087e96',rgbDark:'91,214,232',rgbLight:'8,126,150'},
+      gold:{dark:'#f2ca65',light:'#936c08',rgbDark:'242,202,101',rgbLight:'147,108,8'},
+      teal:{dark:'#54d5bf',light:'#0f766e',rgbDark:'84,213,191',rgbLight:'15,118,110'}
     };
     const c=palettes[name], light=document.body.dataset.theme==='light';
     document.body.dataset.accent=name;
     document.body.style.setProperty('--gruen',light?c.light:c.dark);
-    document.body.style.setProperty('--gruen-dunkel',light?(name==='blue'?'#1f4f9e':name==='purple'?'#6235a8':'#267541'):(name==='blue'?'#3979d8':name==='purple'?'#8c62dc':'#2f7a48'));
+    document.body.style.setProperty('--gruen-dunkel',light?(name==='blue'?'#1f4f9e':name==='purple'?'#6235a8':name==='orange'?'#92400e':name==='rose'?'#9d174d':name==='cyan'?'#155e75':name==='gold'?'#78590a':name==='teal'?'#115e59':'#267541'):(name==='blue'?'#3979d8':name==='purple'?'#8c62dc':name==='orange'?'#d97732':name==='rose'?'#d94f7d':name==='cyan'?'#159bb0':name==='gold'?'#c59b2e':name==='teal'?'#159b88':'#2f7a48'));
     document.body.style.setProperty('--gruen-soft',`rgba(${light?c.rgbLight:c.rgbDark}, .12)`);
     document.body.style.setProperty('--accent-rgb',light?c.rgbLight:c.rgbDark);
     try { localStorage.setItem('tradolearn-accent',name); } catch(e) {}
@@ -1648,7 +1668,7 @@
     $('settings-inhalt').innerHTML =
       row(de?'Sprache':'Language',de?'Sprache der Website':'Website language',`<select id="pref-language"><option value="de" ${v.language==='de'?'selected':''}>Deutsch</option><option value="en" ${v.language==='en'?'selected':''}>English</option></select>`)+
       row(de?'Design':'Appearance',de?'Helles oder dunkles Design':'Light or dark appearance',`<select id="pref-theme"><option value="light" ${v.theme==='light'?'selected':''}>${de?'Hell':'Light'}</option><option value="dark" ${v.theme==='dark'?'selected':''}>${de?'Dunkel':'Dark'}</option></select>`)+
-      row(de?'Akzentfarbe':'Accent color',de?'Farbe für Raster, Schaltflächen und Hervorhebungen':'Color for grid, buttons and highlights',`<select id="pref-accent"><option value="green" ${(v.accent||'green')==='green'?'selected':''}>${de?'Emerald-Grün':'Emerald green'}</option><option value="blue" ${v.accent==='blue'?'selected':''}>${de?'Signalblau':'Signal blue'}</option><option value="purple" ${v.accent==='purple'?'selected':''}>${de?'Modernes Lila':'Modern purple'}</option></select>`)+
+      row(de?'Akzentfarbe':'Accent color',de?'Farbe für Raster, Schaltflächen und Hervorhebungen':'Color for grid, buttons and highlights',`<select id="pref-accent"><option value="green" ${(v.accent||'green')==='green'?'selected':''}>${de?'Emerald-Grün':'Emerald green'}</option><option value="blue" ${v.accent==='blue'?'selected':''}>${de?'Signalblau':'Signal blue'}</option><option value="purple" ${v.accent==='purple'?'selected':''}>${de?'Modernes Lila':'Modern purple'}</option><option value="orange" ${v.accent==='orange'?'selected':''}>${de?'Bernstein-Orange':'Amber orange'}</option><option value="rose" ${v.accent==='rose'?'selected':''}>${de?'Rosé':'Rose pink'}</option><option value="cyan" ${v.accent==='cyan'?'selected':''}>${de?'Eis-Türkis':'Ice cyan'}</option><option value="gold" ${v.accent==='gold'?'selected':''}>${de?'Gold':'Gold'}</option><option value="teal" ${v.accent==='teal'?'selected':''}>${de?'Petrol':'Teal'}</option></select>`)+
       row(de?'Trading-Erfahrung':'Trading experience',de?'Nur für die Statistik':'For statistics only',`<select id="pref-level"><option value="anfaenger" ${v.level==='anfaenger'?'selected':''}>${de?'Anfänger':'Beginner'}</option><option value="beschaeftigt" ${v.level==='beschaeftigt'?'selected':''}>${de?'Schon damit beschäftigt':'Some experience'}</option><option value="pro" ${v.level==='pro'?'selected':''}>${de?'Fortgeschritten / Profi':'Advanced / Pro'}</option></select>`)+
       row(de?'Benutzername':'Username',de?'3–20 Zeichen':'3–20 characters',`<input id="pref-username" maxlength="20" minlength="3" value="${String(v.username||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}">`)+
       row(de?'Interessiert an':'Interested in',de?'Dein bevorzugter Markt':'Your preferred market',`<select id="pref-market">${avatarSelectOptions([{value:'all',de:'Alle Märkte',en:'All markets'},{value:'stocks',de:'Aktien',en:'Stocks'},{value:'crypto',de:'Kryptowährungen',en:'Cryptocurrency'},{value:'forex',de:'Forex',en:'Forex'},{value:'indices',de:'Indizes',en:'Indices'},{value:'commodities',de:'Rohstoffe',en:'Commodities'}],v.favoriteMarket||'all',de)}</select>`)+
