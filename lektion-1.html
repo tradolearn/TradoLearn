@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradoLearn – Lektion 1: Candlesticks und Kursbewegung</title>
+<style>
+:root{--bg:#050706;--p:#0e1311;--ln:#243029;--g:#19e07a;--r:#ff4d5e;--t:#e8f1ec;--m:#8c9c94}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 "Bahnschrift","Segoe UI",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+header b{font-size:15px}header span{color:var(--g);font-variant-numeric:tabular-nums}
+.bar{height:5px;background:var(--ln);border-radius:3px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.stack{position:relative;isolation:isolate;padding-bottom:22px}
+.stack::before,.stack::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;border:1px solid var(--ln);border-radius:14px;background:var(--p);z-index:-1}
+.stack::before{transform:translateY(11px) scale(.965)}
+.stack::after{transform:translateY(22px) scale(.93);opacity:.55}
+#card{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:22px 20px;min-height:400px}
+h2{margin:0 0 8px;font-size:22px;line-height:1.25}
+p{margin:0 0 12px}.m{color:var(--m)}
+.ch{width:100%;max-width:300px;height:auto;display:block;margin:10px auto;background:#080b0a;border:1px solid var(--ln);border-radius:10px}
+.ch.wide{max-width:520px}
+.z{fill:transparent;cursor:pointer}.z:hover{fill:rgba(255,255,255,.08)}
+.opts{display:grid;gap:8px;margin:12px 0}
+button{font:inherit;color:var(--t);background:#151c19;border:1px solid var(--ln);border-radius:10px;padding:11px 14px;text-align:left;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--g)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+button.ok{border-color:var(--g);background:rgba(25,224,122,.14)}
+button.no{border-color:var(--r);background:rgba(255,77,94,.14)}
+button:disabled{cursor:default;opacity:.6}
+button.ok:disabled,button.no:disabled{opacity:.9}
+.okt{color:var(--g)}.not{color:var(--r)}
+.fb{min-height:48px;margin-top:6px}
+.tn{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{border:1px solid var(--ln);border-radius:10px;padding:8px;font-size:13.5px;line-height:1.4}
+.mini .ch{max-width:90px;margin:0 auto 6px}.mini b{display:block;font-size:14px}
+label{display:grid;grid-template-columns:70px 1fr 34px;align-items:center;gap:8px;font-size:14px;margin:4px 0}
+input[type=range]{accent-color:var(--g);width:100%}
+.nav{margin-top:18px;display:flex;gap:8px;align-items:center}.nav #next{margin-left:auto}
+#cancel{background:none;border-color:transparent;color:var(--m)}#cancel:hover{color:var(--r)}
+#dlg{position:absolute;left:0;right:0;top:0;bottom:22px;background:rgba(5,7,6,.94);border:1px solid var(--ln);border-radius:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;padding:20px}#dlg[hidden]{display:none}#dlg div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#next{background:var(--g);color:#031109;border:0;font-weight:700;text-align:center;min-width:140px}
+#next:disabled{background:var(--ln);color:var(--m)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;border:1px solid var(--ln);font-size:13px;margin:0 6px 6px 0;color:var(--m)}
+.tag.on{color:var(--g);border-color:var(--g)}
+ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px}
+
+.head-actions{display:flex;align-items:center;gap:12px}.home-link{font-size:13px;color:var(--m);text-decoration:none;border:1px solid var(--ln);border-radius:8px;padding:6px 9px}.home-link:hover{color:var(--g);border-color:var(--g)}
+body[data-theme="light"]{--bg:#f5f7f5;--p:#fff;--ln:#dce5dd;--g:#2f9251;--r:#c73e4c;--t:#1a2820;--m:#647268}
+body[data-theme="light"] .ch{background:#f7faf7}
+body[data-theme="light"] button{background:#f7faf7}
+body[data-theme="light"] button.ok{background:#e3f5e8;color:#173c24}
+body[data-theme="light"] button.no{background:#f9e7e6;color:#652724}
+body[data-theme="light"] #next{background:var(--g);color:#fff}
+@media(max-width:520px){header{align-items:flex-start;gap:8px}.head-actions{flex-direction:column-reverse;align-items:flex-end;gap:5px}.home-link{font-size:12px;padding:5px 7px}#card{padding:18px 14px;min-height:360px}.grid{gap:7px}.mini{padding:6px;font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>TradoLearn · Lektion 1</b><div class="head-actions"><a class="home-link" href="index.html#lektion" id="home-link">← <span id="home-label">Zum Lernbereich</span></a><span id="xp">0 XP</span></div></header>
+<div class="bar"><i id="pr"></i></div>
+<div class="stack"><section id="card" aria-live="polite"></section><div id="dlg" role="dialog" aria-label="Lektion abbrechen" hidden><h2>Lektion abbrechen?</h2><p class="m">Dein Fortschritt in dieser Lektion geht verloren.</p><div><button id="stay">Weiter lernen</button><button id="quit" class="no">Abbrechen</button></div></div></div>
+<div class="nav"><button id="back" disabled>Zurück</button><button id="cancel">Abbrechen</button><button id="next" disabled>Weiter</button></div>
+</main>
+<script>
+const MAXXP=105,PASS=70;let xp=0,idx=0,sentFor=null; /* PASS = nötige Prozent, um die nächste Lektion zu starten */
+const $=s=>document.querySelector(s),card=$('#card'),nextB=$('#next');
+const award=n=>{xp+=n;$('#xp').textContent=xp+' XP'};
+const Y=p=>100-p;
+function C(o,h,l,c,x,w){const col=c>=o?'var(--g)':'var(--r)',t=Math.max(o,c),b=Math.min(o,c);
+return `<g fill="${col}" stroke="${col}"><line x1="${x+w/2}" x2="${x+w/2}" y1="${Y(h)}" y2="${Y(l)}" stroke-width="${w>25?3:2}"/><rect x="${x}" y="${Y(t)}" width="${w}" height="${Math.max(Y(b)-Y(t),1.5)}" stroke="none"/></g>`}
+const SC=(o,h,l,c,inner='')=>`<svg class="ch" viewBox="0 0 120 100" role="img" aria-label="Kerze">${C(o,h,l,c,40,40)}${inner}</svg>`;
+function zones(o,h,l,c){const t=Math.max(o,c),b=Math.min(o,c);
+return `<rect class="z" data-z="up" x="30" y="${Y(h)}" width="60" height="${Y(t)-Y(h)}"/><rect class="z" data-z="body" x="30" y="${Y(t)}" width="60" height="${Math.max(Y(b)-Y(t),8)}"/><rect class="z" data-z="low" x="30" y="${Y(b)}" width="60" height="${Y(l)-Y(b)}"/>`}
+function quiz(title,q,opts,ci,why){return{t:title,run(el,done){
+el.innerHTML=`<h2>${title}</h2><p>${q}</p><div class="opts">${opts.map((o,i)=>`<button class="o" data-i="${i}">${o}</button>`).join('')}</div><div class="fb"></div>`;
+let first=true;el.querySelectorAll('.o').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,fb=el.querySelector('.fb');
+if(i===ci){b.classList.add('ok');award(first?10:0);fb.innerHTML=`<b class="okt">Richtig.</b> ${why}`;el.querySelectorAll('.o').forEach(x=>x.disabled=true);done()}
+else{first=false;b.classList.add('no');b.disabled=true;fb.innerHTML='<b class="not">Noch nicht.</b> Versuch es noch einmal.'}})}}}
+
+/* ---------- Teil 1: eine Kerze Schritt für Schritt ---------- */
+const PP=[[20,50],[40,58],[55,40],[75,55],[95,80],[115,70],[135,65]];
+const pl=op=>`<polyline points="${PP.map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="#8c9c94" stroke-width="1.8" opacity="${op}"/>`;
+const T=(x,y,s,c='#e8f1ec',a='start')=>`<text x="${x}" y="${y}" fill="${c}" font-size="7.5" text-anchor="${a}">${s}</text>`;
+const dot=(x,p)=>`<circle cx="${x}" cy="${Y(p)}" r="3.2" fill="#e8f1ec"/>`;
+const hl=(p,x2=150)=>`<line x1="15" x2="${x2}" y1="${Y(p)}" y2="${Y(p)}" stroke="#8c9c94" stroke-dasharray="2 2" stroke-width=".7"/>`;
+const axis=`<line x1="20" x2="135" y1="108" y2="108" stroke="#8c9c94"/>${T(20,119,'09:00','#8c9c94')}${T(135,119,'09:05','#8c9c94','end')}`;
+const mOpen=dot(20,50)+T(24,64,'Open'),mClose=dot(135,65)+T(140,34,'Close'),mHigh=dot(95,80)+T(95,12,'Hoch','#e8f1ec','middle'),mLow=dot(55,40)+T(55,71,'Tief','#e8f1ec','middle');
+const F=[
+['Alles beginnt mit dem Preis',pl(1)+axis,'Der Preis bewegt sich ständig rauf und runter. Eine Kerze fasst diese Bewegung für einen festen Zeitraum zusammen. Auf dem 5-Minuten-Chart sind das genau 5 Minuten. Hier läuft der Preis von 09:00 bis 09:05.'],
+['Open: wo es startet',pl(1)+axis+hl(50)+mOpen,'Der <b>Open</b> (Eröffnungskurs) ist der allererste Preis im Zeitraum. Hier startet der Preis bei 50.'],
+['Close: wo es endet',pl(1)+axis+hl(50)+hl(65)+mOpen+mClose,'Der <b>Close</b> (Schlusskurs) ist der letzte Preis, wenn die 5 Minuten um sind, hier 65. Der Close ist der wichtigste Wert: Er zeigt, wo der Preis am Ende gelandet ist.'],
+['Hoch: der höchste Punkt',pl(1)+axis+hl(50)+hl(65)+hl(80)+mOpen+mClose+mHigh,'Das <b>Hoch</b> ist der höchste Preis im Zeitraum, hier 80. Der Preis war also dort, auch wenn er danach wieder gefallen ist.'],
+['Tief: der tiefste Punkt',pl(1)+axis+hl(50)+hl(65)+hl(80)+hl(40)+mOpen+mClose+mHigh+mLow,'Das <b>Tief</b> ist der niedrigste Preis im Zeitraum, hier 40. Jetzt kennen wir alle vier Werte: Open, Close, Hoch und Tief.'],
+['Daraus wird eine Kerze',pl(.3)+hl(80,172)+hl(65,172)+hl(50,172)+hl(40,172)+C(50,80,40,65,175,32)+T(212,22,'Hoch')+T(212,37,'Close')+T(212,52,'Open')+T(212,62,'Tief'),'Der <b>Körper</b> reicht von Open bis Close. Die <b>Dochte</b> (Wicks) reichen vom Körper bis zum Hoch und bis zum Tief. Der Close liegt über dem Open, der Preis ist gestiegen: Die Kerze ist <b class="okt">grün (bullisch)</b>. Die Kerze zeigt nur diese vier Werte, nicht den genauen Weg dazwischen.'],
+['Wenn der Preis fällt',hl(80,140)+hl(65,140)+hl(50,140)+hl(40,140)+C(65,80,40,50,100,36)+T(146,22,'Hoch')+T(146,37,'Open')+T(146,52,'Close')+T(146,62,'Tief'),'Liegt der Close unter dem Open, ist die Kerze <b class="not">rot (bärisch)</b>. Dann steht der Open oben am Körper und der Close unten. Käufer heißen Bullen, Verkäufer Bären.'],
+['Was Dochte bedeuten',C(50,80,40,65,100,36)+T(146,24,'↓ abgelehnt')+T(146,60,'↑ abgelehnt'),'Ein Docht zeigt, wie weit der Preis gelaufen ist, <b>ohne dort zu schließen</b>. Der Preis wurde dort abgelehnt (<i>rejected</i>) und kehrte um. Je länger der Docht, desto deutlicher die Ablehnung.'],
+['Körper und Dochte lesen',C(30,82,28,80,40,36)+C(52,88,12,56,150,36)+T(58,10,'Starker Close','#e8f1ec','middle')+T(168,10,'Unentschlossen','#e8f1ec','middle'),'<b>Links:</b> voller Körper, kleine Dochte. Der Preis zog in seine Richtung durch. <b>Rechts:</b> kleiner Körper, lange Dochte. Der Preis lief weit, kam aber zurück. Das ist Unentschlossenheit. Genau solche Kerzen schauen wir uns gleich an.']
+];
+const tour={t:'Die Kerze',run(el,done){let f=0;const show=()=>{const x=F[f],last=f===F.length-1;
+el.innerHTML=`<h2>${x[0]}</h2><svg class="ch wide" viewBox="0 0 260 122" role="img" aria-label="${x[0]}">${x[1]}</svg><p>${x[2]}</p><div class="tn"><button id="pv" ${f?'':'disabled'}>Zurück</button><span class="m">${f+1} / ${F.length}</span><button id="nx" ${last?'disabled':''}>Weiter</button></div>`;
+$('#pv').onclick=()=>{f--;show()};$('#nx').onclick=()=>{f++;show()};if(last)done()};show()}};
+
+const find={t:'Jetzt du',run(el,done){
+const q=[['up','das Hoch (oberer Docht)'],['body','den Körper'],['low','das Tief (unterer Docht)']].sort(()=>Math.random()-.5);let r=0,first=true;
+el.innerHTML=`<h2>Jetzt du: Teile der Kerze</h2><p id="qq"></p>${SC(35,80,20,65,zones(35,80,20,65))}<div class="fb"></div>`;
+const ask=()=>{$('#qq').innerHTML=`<b>Tippe auf ${q[r][1]}.</b>`};ask();
+el.querySelectorAll('.z').forEach(z=>z.onclick=()=>{if(r>=q.length)return;const fb=el.querySelector('.fb');
+if(z.dataset.z===q[r][0]){award(first?5:0);first=true;if(++r<q.length){fb.innerHTML='<b class="okt">Richtig.</b>';ask()}else{$('#qq').textContent='Alle drei gefunden.';fb.innerHTML='<b class="okt">Richtig.</b>';done()}}
+else{first=false;fb.innerHTML='<b class="not">Nicht ganz.</b> Versuch es noch einmal.'}})}};
+
+const S=[tour,find,
+quiz('Check: der Körper','Welche zwei Werte bilden den Körper einer Kerze?',['Hoch und Tief','Open und Close','Open und Hoch','Close und Tief'],1,'Der Körper reicht von Open bis Close. Hoch und Tief bestimmen nur die Dochte.'),
+
+{t:'Eigene Kerze',run(el,done){
+el.innerHTML=`<h2>Baue deine eigene Kerze</h2><p>Schiebe Open und Close, bis du eine grüne und eine rote Kerze gesehen hast.</p><div id="v"></div>
+<label>Open<input type="range" id="o" min="10" max="90" value="40"><output id="ov">40</output></label>
+<label>Close<input type="range" id="c" min="10" max="90" value="60"><output id="cv">60</output></label>
+<label>Hoch<input type="range" id="h" min="10" max="95" value="75"><output id="hv">75</output></label>
+<label>Tief<input type="range" id="l" min="5" max="90" value="25"><output id="lv">25</output></label>
+<span class="tag" id="sg">Grün gesehen</span><span class="tag" id="sr">Rot gesehen</span>`;
+let g=0,r=0;const f=()=>{const o=+$('#o').value,c=+$('#c').value,h=Math.max(+$('#h').value,o,c),l=Math.min(+$('#l').value,o,c);
+$('#v').innerHTML=SC(o,h,l,c);$('#ov').textContent=o;$('#cv').textContent=c;$('#hv').textContent=h;$('#lv').textContent=l;
+if(c>o){g=1;$('#sg').classList.add('on')}if(c<o){r=1;$('#sr').classList.add('on')}if(g&&r)done()};
+el.querySelectorAll('input').forEach(i=>i.oninput=f);f()}},
+
+quiz('Check: rote Kerze','Eine rote (bärische) Kerze. Wo liegt der Close?',['Oben am Körper','Unten am Körper','Am Ende des oberen Dochts','Immer genau in der Mitte'],1,'Rot heißt: Der Preis schloss unter dem Open, der Close ist das untere Ende des Körpers.'),
+
+{t:'Zeitrahmen',run(el,done){
+const m=[[50,54,48,53],[53,58,52,57],[57,60,50,52],[52,53,44,46],[46,51,45,49]];
+el.innerHTML=`<h2>Eine 5-Minuten-Kerze = fünf 1-Minuten-Kerzen</h2><p>Unten siehst du fünf 1-Minuten-Kerzen. Fasse sie zu einer 5-Minuten-Kerze zusammen.</p><div id="v"><svg class="ch" viewBox="0 0 120 100">${m.map((k,i)=>C(...k,8+i*22,12)).join('')}</svg></div><div class="opts"><button id="go">Zu einer 5-Minuten-Kerze zusammenfassen</button></div><div class="fb"></div>`;
+$('#go').onclick=()=>{$('#v').innerHTML=SC(50,60,44,49);$('#go').disabled=true;
+el.querySelector('.fb').innerHTML='<p><b>Open</b> der ersten, <b>Close</b> der letzten, <b>Hoch</b> = höchstes Hoch, <b>Tief</b> = tiefstes Tief.</p><p>Kleiner Körper, lange Dochte: Wer Kerzen lesen kann, sieht schon an dieser einen 5-Minuten-Kerze, dass auf dem 1-Minuten-Chart viel hoch und runter ging.</p>';done()}}},
+
+{t:'Rejection',run(el,done){
+el.innerHTML=`<h2>Wo wurde abgelehnt?</h2><p>Diese Kerze ist grün, hat aber einen langen oberen Docht.</p><p><b>Tippe auf die Stelle, an der der Preis abgelehnt wurde.</b></p>${SC(30,90,28,52,zones(30,90,28,52))}<div class="fb"></div>`;
+let first=true;el.querySelectorAll('.z').forEach(z=>z.onclick=()=>{const fb=el.querySelector('.fb');
+if(z.dataset.z==='up'){award(first?10:0);fb.innerHTML='<b class="okt">Richtig.</b> Die Käufer waren stark, aber nicht stark genug, um oben zu schließen. Das ist ein Zeichen von Schwäche, wahrscheinlich wurde Liquidität abgeholt.';el.querySelectorAll('.z').forEach(x=>x.onclick=null);done()}
+else{first=false;fb.innerHTML='<b class="not">Nicht ganz.</b> Wo ging der Preis hin, ohne dort zu schließen?'}})}},
+
+{t:'Einzelkerzen-Muster',run(el,done){
+el.innerHTML=`<h2>Nur Einzelkerzen</h2><p>Dein Trainer lehnt Muster mit mehr als zwei Kerzen ab (Mountaintops, W-Formationen, Kopf-Schulter). Seiner Ansicht nach funktionieren sie nicht und führen nur zu Stop-outs. Relevant sind nur diese Einzelkerzen:</p><div class="grid">${P.map(p=>`<div class="mini">${SC(p[1],p[2],p[3],p[4])}<b>${p[0]}</b>${p[5]}</div>`).join('')}</div>`;done()}},
+
+{t:'Muster erkennen',run(el,done){
+const q=[...P].sort(()=>Math.random()-.5);let r=0,first=true;
+const show=()=>{const p=q[r];el.innerHTML=`<h2>Welche Kerze ist das? (${r+1}/${q.length})</h2>${SC(p[1],p[2],p[3],p[4])}<div class="grid">${P.map(x=>`<button class="o">${x[0]}</button>`).join('')}</div><div class="fb"></div>`;
+first=true;el.querySelectorAll('.o').forEach(b=>b.onclick=()=>{if(b.textContent===p[0]){b.classList.add('ok');award(first?5:0);el.querySelector('.fb').innerHTML=`<b class="okt">Richtig.</b> ${p[5]}`;el.querySelectorAll('.o').forEach(x=>x.disabled=true);
+if(++r<q.length)setTimeout(show,1800);else done()}else{first=false;b.classList.add('no');b.disabled=true}})};show()}},
+
+quiz('Doji nach Abverkauf','Der Preis ist stark gefallen. Dann erscheint ein Doji mit langem unterem Docht. Was deutet das an?',['Nachlassendes bärisches Momentum','Ein sicheres Kaufsignal','Der Abwärtstrend ist garantiert vorbei','Der Preis fällt garantiert weiter'],0,'Ein Doji steht für Unentschlossenheit, oft mit einer Tendenz in eine Richtung. Der lange untere Docht zeigt, dass unten abgelehnt wurde.'),
+
+quiz('Gold-Beispiel','Im Tageschart von Gold erscheint ein bullischer Doji. Der übergeordnete Trend geht klar abwärts, mit laufenden Strukturbrüchen. Was machst du?',['Sofort kaufen','Das Muster nur als eine Bestätigung (Confluence) werten, nicht allein handeln','Verkaufen, weil Doji immer bärisch ist','Jedes Kerzenmuster ignorieren'],1,'Kein Trade nur wegen eines Kerzenmusters. Es ist nur eine einzelne Bestätigung.'),
+
+{t:'Nur geschlossene Kerzen',run(el,done){
+const tk=[50,56,63,70,66,58,49,42,38];let n=1,early=false,timer;
+el.innerHTML=`<h2>Warte auf den Close</h2><p>Bias und Entscheidungen gehören auf <b>abgeschlossene</b> Kerzen. Eine Kerze, die sich noch bildet, kann bis zur letzten Sekunde drehen.</p><div id="v"></div><p id="st" class="m"></p><div class="opts"><button id="go">Jetzt Bias festlegen</button></div><div class="fb"></div>`;
+const draw=()=>{const a=tk.slice(0,n);$('#v').innerHTML=SC(a[0],Math.max(...a),Math.min(...a),a[a.length-1]);$('#st').textContent=n<tk.length?'Kerze bildet sich noch …':'Kerze ist geschlossen.'};
+draw();window.tm=setInterval(()=>{if(n<tk.length){n++;draw()}else clearInterval(window.tm)},900);
+$('#go').onclick=()=>{const fb=el.querySelector('.fb');
+if(n<tk.length){early=true;fb.innerHTML='<b class="not">Zu früh.</b> Die Kerze ist noch offen. Warte auf den Close und klicke dann erneut.'}
+else{award(early?0:10);fb.innerHTML=`<b class="okt">Richtig.</b> Die Kerze sah lange bullisch aus und schloss rot. ${early?'Du warst zwischendurch zu früh, dafür gibt es keine XP.':''}`;$('#go').disabled=true;done()}}}},
+
+{t:'Ergebnis',run(el,done){const pct=Math.round(xp/MAXXP*100),ok=pct>=PASS;
+el.innerHTML=`<h2>${ok?'Lektion 1 geschafft':'Noch nicht bestanden'}</h2><p><b class="${ok?'okt':'not'}">${pct} %</b> <span class="m">(${xp} von ${MAXXP} XP, nötig: ${PASS} %)</span></p><div class="bar"><i style="width:${pct}%;background:${ok?'var(--g)':'var(--r)'}"></i></div><p>${ok?'Du hast die Grundlagen zu Candlesticks abgeschlossen. Weitere Lektionen werden später ergänzt.':'Du brauchst mindestens '+PASS+' %, um diese Lektion zu bestehen. Wiederhole sie und achte besonders auf Open, Close, Hoch und Tief.'}</p><p class="m"><i>„Wicks don't lie“</i>: Kerzen und Dochte erzählen die ganze Geschichte der Preisbewegung.</p>`;
+nextB.textContent=ok?'Zum Lernbereich':'Wiederholen';nextB.dataset.act=ok?'home':'retry';
+if(sentFor!==xp){sentFor=xp;window.dispatchEvent(new CustomEvent(ok?'tradolearn:lesson-complete':'tradolearn:lesson-failed',{detail:{lesson:1,xp,max:MAXXP,percent:pct,passed:ok}}))}
+done(true)}}
+];
+const P=[
+['Doji',48,62,38,52,'Open ≈ Close: kleiner Körper, Dochte nach oben und unten. Zeigt Unentschlossenheit.'],
+['Long-legged Doji',50,92,8,51,'Wie ein Doji, nur mit sehr langen Dochten. Der Preis lief weit in beide Richtungen und schloss fast am Start.'],
+['Cross-Doji',50,75,25,50,'Open = Close, gleich lange Dochte. Sieht aus wie ein Kreuz.'],
+['Inverse-Cross-Doji',20,85,19,21,'Langer oberer Docht, Close unten. Oben wurde der Preis abgelehnt.'],
+['Dragonfly-Doji',80,82,15,81,'Langer unterer Docht, Close oben. Unten wurde der Preis abgelehnt.'],
+['Hammer',70,80,20,78,'Kleiner Körper oben, langer unterer Docht. Der Preis fiel tief und wurde zurückgekauft.']];
+
+const xpAt=[0],dn=new Set();
+function go(){clearInterval(window.tm);const s=S[idx];$('#pr').style.width=(idx/(S.length-1)*100)+'%';nextB.disabled=true;nextB.textContent='Weiter';delete nextB.dataset.last;$('#back').disabled=idx===0;
+if(dn.has(idx))nextB.disabled=false;
+s.run(card,(last)=>{dn.add(idx);nextB.disabled=false;if(last)nextB.dataset.last=1})}
+nextB.onclick=()=>{if(nextB.dataset.last){if(nextB.dataset.act==='retry'){idx=0;xp=0;xpAt.length=1;dn.clear();sentFor=null;$('#xp').textContent='0 XP';go();window.scrollTo(0,0);return}location.href='index.html#lektion';return}if(idx<S.length-1){idx++;xpAt[idx]=xp;go();window.scrollTo(0,0)}};
+$('#back').onclick=()=>{if(idx>0){idx--;xp=xpAt[idx];$('#xp').textContent=xp+' XP';go();window.scrollTo(0,0)}};
+$('#cancel').onclick=()=>{$('#dlg').hidden=false;$('#stay').focus()};
+$('#stay').onclick=()=>{$('#dlg').hidden=true};
+$('#quit').onclick=()=>{clearInterval(window.tm);const e=new CustomEvent('tradolearn:lesson-cancel',{cancelable:true,detail:{lesson:1,step:idx}});
+if(!window.dispatchEvent(e))return;
+if(history.length>1)history.back();else{$('#dlg').innerHTML='<h2>Lektion abgebrochen</h2><button onclick="location.reload()">Neu starten</button>'}};
+go();
+try { const theme=localStorage.getItem('tradolearn-theme'); if(theme==='light') document.body.dataset.theme='light'; } catch(e) {}
+try { const lang=localStorage.getItem('tradolearn-lang'); if(lang==='en') { document.documentElement.lang='en'; $('#home-label').textContent='Learning area'; } } catch(e) {}
+</script>
+</body>
+</html>
