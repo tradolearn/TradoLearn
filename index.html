@@ -1374,11 +1374,18 @@
       const frame = $('lesson-frame');
       const lessonId = name === 'lesson2' ? '2' : name === 'lesson3' ? '3' : name === 'lesson4' ? '4' : name === 'lesson5' ? '5' : name === 'lesson6' ? '6' : name === 'lesson7' ? '7' : name === 'lesson8' ? '8' : name === 'lesson9' ? '9' : '1';
       const dataId = lessonId === '2' ? 'lesson2-srcdoc-data' : lessonId === '3' ? 'lesson3-srcdoc-data' : lessonId === '4' ? 'lesson4-srcdoc-data' : lessonId === '5' ? 'lesson5-srcdoc-data' : lessonId === '6' ? 'lesson6-srcdoc-data' : lessonId === '7' ? 'lesson7-srcdoc-data' : lessonId === '8' ? 'lesson8-srcdoc-data' : lessonId === '9' ? 'lesson9-srcdoc-data' : 'lesson-srcdoc-data';
-      if (frame.dataset.loadedLesson !== lessonId) {
-        let source = JSON.parse($(dataId).textContent);
-        source = source.replaceAll("parent.location.hash='#lektion'", "parent.location.hash='#admin'").replaceAll("parent.location.hash = '#lektion'", "parent.location.hash = '#admin'");
-        frame.srcdoc = source;
-        frame.dataset.loadedLesson = lessonId;
+      // Lektion 9 robust neu laden, falls Firefox zuvor einen leeren iframe-Zustand behalten hat.
+      const lessonFrameEmpty = !frame.contentDocument || !frame.contentDocument.body || !frame.contentDocument.body.children.length;
+      if (frame.dataset.loadedLesson !== lessonId || (lessonId === '9' && lessonFrameEmpty)) {
+        try {
+          let source = JSON.parse($(dataId).textContent);
+          source = source.replaceAll("parent.location.hash='#lektion'", "parent.location.hash='#admin'").replaceAll("parent.location.hash = '#lektion'", "parent.location.hash = '#admin'");
+          frame.srcdoc = source;
+          frame.dataset.loadedLesson = lessonId;
+        } catch (error) {
+          console.error('Lektion konnte nicht geladen werden:', lessonId, error);
+          frame.srcdoc = '<!doctype html><html lang="de"><meta charset="utf-8"><body style="font:16px system-ui;padding:2rem;background:#0b1110;color:#e8f0ec"><h1>Lektion konnte nicht geladen werden</h1><p>Bitte kehre zum Adminbereich zurück und öffne die Lektion erneut.</p></body></html>';
+        }
       }
       frame.title = lessonId === '2' ? 'TradoLearn – Lektion 2: Trends' : lessonId === '3' ? 'TradoLearn – Lektion 3: Break of Structure' : lessonId === '4' ? 'TradoLearn – Lektion 4: Liquidität (Teil 1)' : lessonId === '5' ? 'TradoLearn – Lektion 5: Liquidität (Teil 2)' : lessonId === '6' ? 'TradoLearn – Lektion 6: Liquidität (Teil 3)' : lessonId === '7' ? 'TradoLearn – Lektion 7: Fair Value Gaps (Teil 1)' : lessonId === '8' ? 'TradoLearn – Lektion 8: Fair Value Gaps (Teil 2)' : lessonId === '9' ? 'TradoLearn – Lektion 9: Fair Value Gaps (Teil 3)' : 'TradoLearn – Lektion 1: Candlesticks und Kursbewegung';
       frame.onload = () => {
