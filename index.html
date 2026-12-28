@@ -1684,22 +1684,22 @@
   $('admin-zugang').addEventListener('click',()=>{ if(istAdmin) location.hash='#admin'; });
   $('admin-zurueck').addEventListener('click',()=>location.hash='#lektion');
   $('coming-zurueck').addEventListener('click',()=>location.hash='#home');
-  $('admin-lesson-start').addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson1'; });
-  $('admin-lesson2-start').addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson2'; });
-  $('admin-lesson3-start').addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson3'; });
-  $('admin-lesson4-start').addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson4'; });
-  $('admin-lesson5-start').addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson5'; });
-  $('admin-lesson6-start').addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson6'; });
-  $('admin-lesson7-start').addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson7'; });
-  $('admin-lesson8-start').addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson8'; });
-  $('admin-lesson9-start').addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson9'; });
-  $('admin-lesson10-start')?.addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson10'; });
-  $('admin-lesson11-start')?.addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson11'; });
-  $('admin-lesson12-start')?.addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson12'; });
-  $('admin-lesson13-start')?.addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson13'; });
-  $('admin-lesson14-start')?.addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson14'; });
-  $('admin-lesson15-start')?.addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson15'; });
-  $('admin-lesson16-start')?.addEventListener('click',()=>{ if(istAdmin) location.hash='#lesson16'; });
+  // Einheitliche Navigation für alle Admin-Lektionsvorschauen. route() wird
+  // zusätzlich direkt aufgerufen, damit die Vorschau auch dann öffnet, wenn
+  // der Hash bereits auf derselben Lektion steht.
+  function adminLektionOeffnen(nummer) {
+    if (!istAdmin || !eingeloggt) {
+      console.warn('Die Lektionsvorschau ist nur für angemeldete Admins verfügbar.');
+      return;
+    }
+    const ziel = '#lesson' + nummer;
+    if (location.hash === ziel) route();
+    else { location.hash = ziel; route(); }
+  }
+  for (let nummer = 1; nummer <= 16; nummer++) {
+    const buttonId = nummer === 1 ? 'admin-lesson-start' : 'admin-lesson' + nummer + '-start';
+    $(buttonId)?.addEventListener('click', () => adminLektionOeffnen(nummer));
+  }
 
   let setupUserId = null;
   let setupStep = 0;
